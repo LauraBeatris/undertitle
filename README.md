@@ -44,7 +44,3 @@ macOS 26 and later.
 Early exploration. No app yet.
 
 The next step is a small spike extension that logs each Netflix subtitle line while the video plays in picture-in-picture with its tab in the background, to learn whether the words keep arriving when no one is looking.
-
-&nbsp;
-
-<sub>made by <a href="https://github.com/LauraBeatris">laura beatris</a></sub>
