@@ -5,10 +5,15 @@ import { HowItWorks } from "@/components/how-it-works";
 import { GitHubIcon, UndertitleIcon } from "@/components/icons";
 import { PageEffects } from "@/components/page-effects";
 import { TravelLog } from "@/components/travel-log";
+import { SITE } from "@/lib/site";
 
-const REPO = "https://github.com/LauraBeatris/undertitle";
+const REPO = SITE.repo;
 
 const FAQ = [
+  {
+    q: "Why do subtitles disappear in picture-in-picture?",
+    a: "Many streaming sites draw subtitles as text on the web page, not inside the video. When the video pops out into picture-in-picture, the floating window takes the picture and leaves the words behind. Undertitle reads the line from the page and lays it back under the video.",
+  },
   {
     q: "Which streaming services does it work with?",
     a: "Supported services will be listed here at launch. Each one gets its own small subtitle reader, so the list can grow without changing the app.",
@@ -35,9 +40,55 @@ const FAQ = [
   },
 ];
 
+/** What search engines and answer engines read: the app, its price, and the questions above. */
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      url: SITE.url,
+      name: SITE.name,
+      description: SITE.description,
+      inLanguage: "en",
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE.url}/#app`,
+      name: SITE.name,
+      description: SITE.description,
+      url: SITE.url,
+      image: `${SITE.url}/opengraph-image`,
+      applicationCategory: "MultimediaApplication",
+      operatingSystem: SITE.requires,
+      offers: {
+        "@type": "Offer",
+        price: SITE.price,
+        priceCurrency: SITE.currency,
+        availability: "https://schema.org/PreOrder",
+      },
+      sameAs: [SITE.repo],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}/#faq`,
+      mainEntity: FAQ.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Escape "<" so no string in the payload can close the script tag early.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c") }}
+      />
       <PageEffects />
 
       <nav className="menubar" aria-label="Sections">
