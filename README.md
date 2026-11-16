@@ -41,6 +41,6 @@ macOS 26 and later.
 
 ### status
 
-Early exploration. No app yet.
+Early exploration. No app yet. The landing page lives in [`site/`](site).
 
 The next step is a small spike extension that logs each Netflix subtitle line while the video plays in picture-in-picture with its tab in the background, to learn whether the words keep arriving when no one is looking.
