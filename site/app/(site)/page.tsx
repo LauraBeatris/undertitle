@@ -4,11 +4,10 @@ import { FaqItem } from "@/components/faq-item";
 import { HeroStage } from "@/components/hero-stage";
 import { HowItWorks } from "@/components/how-it-works";
 import {
-  ArrowUpRightIcon,
+  ArrowRightIcon,
   BackToTabIcon,
   CloseIcon,
   CursorIcon,
-  GitHubIcon,
   GlobeIcon,
   LockIcon,
   QuestionIcon,
@@ -23,8 +22,6 @@ import { TravelLog } from "@/components/travel-log";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { MANIFESTO } from "@/lib/routes";
 import { SITE } from "@/lib/site";
-
-const REPO = SITE.repo;
 
 const FAQ = [
   {
@@ -97,7 +94,6 @@ const STRUCTURED_DATA = {
         priceCurrency: SITE.currency,
         availability: "https://schema.org/PreOrder",
       },
-      sameAs: [SITE.repo],
     },
     {
       "@type": "FAQPage",
@@ -120,11 +116,11 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c") }}
       />
       <header className="hero wrap">
-        <a className="pill glass" href={REPO} target="_blank" rel="noopener noreferrer">
+        <Link className="pill glass" href={MANIFESTO}>
           <span className="pill-tag">Early exploration</span>
-          <span>Follow the build on GitHub</span>
-          <ArrowUpRightIcon />
-        </a>
+          <span>Read why it exists</span>
+          <ArrowRightIcon />
+        </Link>
         <p className="voice">Subtitles that stay with the picture.</p>
         <HeroStage
           title={
@@ -265,10 +261,6 @@ export default function Home() {
         <h2 id="end-h">Keep the words with the picture.</h2>
         <WaitlistForm />
         <div className="actions">
-          <a className="btn ghost" href={REPO} target="_blank" rel="noopener noreferrer">
-            <GitHubIcon />
-            Follow on GitHub
-          </a>
           <Link className="btn ghost" href={MANIFESTO}>
             Read the manifesto
           </Link>

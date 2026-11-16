@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { UndertitleIcon } from "@/components/icons";
 import { MANIFESTO, PIP_GUIDE } from "@/lib/routes";
-import { SITE } from "@/lib/site";
 
 /* Shared by every page. Section links point at the home page, so they work from the manifesto and guides too. */
 
@@ -25,9 +24,9 @@ export function MenuBar() {
         Manifesto
       </Link>
       <span className="spacer" />
-      <a className="ext opt" href={SITE.repo} target="_blank" rel="noopener noreferrer">
-        GitHub
-      </a>
+      <Link className="ext opt" href="/#end">
+        Join the waitlist
+      </Link>
     </nav>
   );
 }
@@ -55,11 +54,9 @@ export function SiteFooter() {
             <Link href={PIP_GUIDE}>Subtitles in picture-in-picture</Link>
           </div>
           <div>
-            <b>Project</b>
-            <a href={SITE.repo} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
+            <b>Status</b>
             <span>Early exploration</span>
+            <span>Coming to the Mac App Store</span>
           </div>
         </div>
         <p className="fine">

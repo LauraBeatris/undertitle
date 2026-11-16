@@ -37,9 +37,6 @@ export default function Waitlist() {
         </Link>
         <span className="spacer" />
         <Link href="/#how">How it works</Link>
-        <a className="ext opt" href={SITE.repo} target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
       </nav>
 
       <main className="wl wrap">

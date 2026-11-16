@@ -482,7 +482,7 @@ footer { border-top: 1px solid var(--line); padding-block: 40px calc(24px + env(
   .tab:hover { color: var(--ink); background: rgba(127,127,127,.1); }
   .pip-ui button:hover { background: rgba(255,255,255,.14); }
   .foot a:hover { color: var(--ink); }
-  .pill:hover svg { transform: translate(1px, -1px); }
+  .pill:hover svg { transform: translateX(2px); }
   .pill:hover { color: var(--ink); }
   .stage[data-mode="pip"] .video:hover .pip-ui { opacity: 1; pointer-events: auto; }
   .stage[data-mode="pip"] .video:hover .strip { opacity: 0 !important; }

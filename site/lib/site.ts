@@ -6,7 +6,6 @@
 export const SITE = {
   name: "Undertitle",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://undertitle.app",
-  repo: "https://github.com/LauraBeatris/undertitle",
 
   /** Under 60 characters, so the whole title shows in search results. */
   title: "Undertitle: subtitles for picture-in-picture on your Mac",
