@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible_Next({
@@ -8,13 +8,6 @@ const atkinson = Atkinson_Hyperlegible_Next({
   weight: ["400", "500", "600"],
   // next/font has no metric overrides for this family yet; the CSS stack falls back to Atkinson Hyperlegible, then system UI.
   adjustFontFallback: false,
-});
-
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
@@ -42,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-playing="true"
-      className={`${atkinson.variable} ${instrument.variable} ${geistMono.variable}`}
+      className={`${atkinson.variable} ${geistMono.variable}`}
     >
       <body>{children}</body>
     </html>

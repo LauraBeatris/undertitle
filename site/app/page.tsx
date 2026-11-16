@@ -4,45 +4,9 @@ import { HeroStage } from "@/components/hero-stage";
 import { HowItWorks } from "@/components/how-it-works";
 import { GitHubIcon, UndertitleIcon } from "@/components/icons";
 import { PageEffects } from "@/components/page-effects";
+import { TravelLog } from "@/components/travel-log";
 
 const REPO = "https://github.com/LauraBeatris/undertitle";
-
-const PRIVACY_A: [string, boolean][] = [
-  ["Runs on your Mac", true],
-  ["Sends subtitles to a server", false],
-  ["Needs an account", false],
-  ["Local connection only", true],
-  ["Reads other websites", false],
-  ["Ads", false],
-];
-const PRIVACY_B: [string, boolean][] = [
-  ["Tracking", false],
-  ["Keeps a log of what you watched", false],
-  ["Analytics on what you watch", false],
-  ["Fades for your cursor", true],
-  ["Sells your data", false],
-  ["Mirrors Netflix exactly", true],
-];
-
-function PrivacyTrack({ items, reverse = false }: { items: [string, boolean][]; reverse?: boolean }) {
-  // Rendered twice so the loop is seamless; the copy is hidden from assistive tech.
-  const pills = (copy: boolean) =>
-    items.map(([label, on]) => (
-      <span key={`${label}-${copy}`} className={on ? "pill on" : "pill"} aria-hidden={copy || undefined}>
-        {label}
-        <span className="st">
-          {on ? "On" : "Off"}
-          <i />
-        </span>
-      </span>
-    ));
-  return (
-    <div className={reverse ? "track rev" : "track"}>
-      {pills(false)}
-      {pills(true)}
-    </div>
-  );
-}
 
 const FAQ = [
   {
@@ -76,31 +40,35 @@ export default function Home() {
     <>
       <PageEffects />
 
-      <nav className="nav glass" data-shine aria-label="Sections">
+      <nav className="menubar" aria-label="Sections">
         <a className="home" href="#top" aria-label="Undertitle, back to top">
           <UndertitleIcon />
-          undertitle
+          Undertitle
         </a>
         <a href="#how">How it works</a>
         <a className="opt" href="#details">
           Details
         </a>
+        <a className="opt" href="#private">
+          Private
+        </a>
         <a href="#price">Price</a>
-        <a className="opt" href="#faq">
-          FAQ
+        <span className="spacer" />
+        <a className="ext opt" href={REPO} target="_blank" rel="noopener noreferrer">
+          GitHub
         </a>
       </nav>
-      <a className="side-pill glass" data-shine href={REPO} target="_blank" rel="noopener noreferrer">
-        Follow on GitHub
-      </a>
 
       <main id="top">
         <header className="hero wrap">
           <p className="voice">Netflix subtitles that stay with the picture.</p>
-          <h1 className="wordmark" aria-label="Undertitle">
-            undertitle
-          </h1>
-          <HeroStage />
+          <HeroStage
+            title={
+              <h1 className="wordmark" aria-label="Undertitle">
+                undertitle
+              </h1>
+            }
+          />
         </header>
 
         <section className="block wrap" id="how" aria-labelledby="how-h">
@@ -124,10 +92,10 @@ export default function Home() {
           <div className="wrap block-head">
             <span className="eyebrow">Private</span>
             <h2 id="private-h">Nothing leaves your Mac.</h2>
+            <p className="voice">This is everything the extension sends, as it sends it.</p>
           </div>
-          <div className="marquee" aria-label="What Undertitle does and doesn't do">
-            <PrivacyTrack items={PRIVACY_A} />
-            <PrivacyTrack items={PRIVACY_B} reverse />
+          <div className="wrap">
+            <TravelLog />
           </div>
           <div className="wrap private-copy">
             <p>
@@ -192,7 +160,7 @@ export default function Home() {
         </section>
 
         <section className="end wrap" id="end" aria-labelledby="end-h">
-          <p className="voice" style={{ fontSize: "clamp(22px, 2.6vw, 30px)", color: "var(--muted)" }}>
+          <p className="voice" style={{ fontSize: "clamp(19px, 2.2vw, 24px)", color: "var(--muted)" }}>
             the words stay, even after the tab is gone.
           </p>
           <h2 id="end-h">Keep the words with the picture.</h2>
@@ -240,13 +208,10 @@ export default function Home() {
         </div>
       </footer>
 
-      <div className="horizon" aria-hidden="true" />
-      <div className="dock">
-        <a className="btn dark" href="#price">
-          Coming to the Mac App Store
-        </a>
-        <small>Free for 7 days, then $4.99 once · macOS 26 or later</small>
-      </div>
+      <a className="cta-strip" href="#price">
+        Coming to the Mac App Store
+        <span className="sub">Free for 7 days, then $4.99 once</span>
+      </a>
     </>
   );
 }

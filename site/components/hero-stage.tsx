@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent } from "react";
+import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { Film, PageSubtitle, Strip } from "@/components/film";
 import { ArrowLeftIcon, BackToTabIcon, CloseIcon, MoveIcon, PauseIcon, PlayIcon } from "@/components/icons";
 import { setPlaying, usePlaying } from "@/lib/subtitles";
@@ -17,7 +17,7 @@ const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
  * Switching to the Mail tab pops the video into picture-in-picture, where the
  * Undertitle strip takes over. One video element travels between the two spots.
  */
-export function HeroStage() {
+export function HeroStage({ title }: { title?: ReactNode }) {
   const [mode, setMode] = useState<Mode>("tab");
   const [tab, setTab] = useState<Tab>("netflix");
   const [ut, setUt] = useState(true);
@@ -282,6 +282,8 @@ export function HeroStage() {
           </div>
         </div>
       </div>
+
+      {title}
 
       <div className="under">
         <div className="seg glass" role="group" aria-label="Compare">
