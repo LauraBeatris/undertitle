@@ -7,7 +7,7 @@ import { ExtensionIcon, UndertitleIcon } from "@/components/icons";
 const STEPS = [
   {
     title: "The extension reads the subtitles",
-    body: "When the video enters picture-in-picture, a small browser extension starts reading each subtitle line from the Netflix page.",
+    body: "When the video enters picture-in-picture, a small browser extension starts reading each subtitle line from the streaming page.",
   },
   {
     title: "A local connection carries them",

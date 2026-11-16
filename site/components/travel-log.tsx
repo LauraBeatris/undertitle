@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { useLog } from "@/lib/subtitles";
 
 /**
- * Everything that leaves the Netflix tab, live: each subtitle line as the extension
+ * Everything that leaves the streaming tab, live: each subtitle line as the extension
  * hands it to the app. New rows push the list up by one row (a FLIP on the list),
  * so older lines never jump.
  */

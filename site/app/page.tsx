@@ -11,7 +11,7 @@ const REPO = "https://github.com/LauraBeatris/undertitle";
 const FAQ = [
   {
     q: "Which streaming services does it work with?",
-    a: "Netflix, to start. The subtitle reader is built per service, so Max, Prime Video and YouTube can follow.",
+    a: "Supported services will be listed here at launch. Each one gets its own small subtitle reader, so the list can grow without changing the app.",
   },
   {
     q: "Which browsers?",
@@ -23,15 +23,15 @@ const FAQ = [
   },
   {
     q: "What language are the subtitles in?",
-    a: "Whatever Netflix is showing. Undertitle mirrors the line on the page; it never translates or adds its own.",
+    a: "Whatever the player is showing. Undertitle mirrors the line on the page; it never translates or adds its own.",
   },
   {
     q: "Why macOS 26?",
     a: "The strip uses Apple's Liquid Glass material, which arrived in macOS 26. There is no fallback look.",
   },
   {
-    q: "Is Undertitle made by Netflix?",
-    a: "No. It's an independent app and isn't affiliated with or endorsed by Netflix.",
+    q: "Is Undertitle made by a streaming service?",
+    a: "No. It's an independent app and isn't affiliated with or endorsed by any streaming service.",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function Home() {
 
       <main id="top">
         <header className="hero wrap">
-          <p className="voice">Netflix subtitles that stay with the picture.</p>
+          <p className="voice">Subtitles that stay with the picture.</p>
           <HeroStage
             title={
               <h1 className="wordmark" aria-label="Undertitle">
@@ -103,8 +103,8 @@ export default function Home() {
               and no server in between.
             </p>
             <p>
-              Undertitle only reads the subtitle line while a Netflix video is in picture-in-picture. On other sites, it
-              does nothing.
+              Undertitle only reads the subtitle line while a video from a supported site is in picture-in-picture.
+              Everywhere else, it does nothing.
             </p>
           </div>
         </section>
@@ -202,8 +202,7 @@ export default function Home() {
             </div>
           </div>
           <p className="fine">
-            Netflix is a trademark of Netflix, Inc. Undertitle is an independent app and is not affiliated with Netflix.
-            © 2026 Undertitle.
+            Undertitle is an independent app, not affiliated with any streaming service. © 2026 Undertitle.
           </p>
         </div>
       </footer>

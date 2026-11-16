@@ -54,7 +54,7 @@ function MenuCard() {
           <div className="mi">
             <div>
               <b style={{ fontWeight: 600 }}>Undertitle</b>
-              <div className="sub">{on ? "Showing subtitles · Netflix" : "Paused · turn on to show subtitles"}</div>
+              <div className="sub">{on ? "Showing subtitles · Dia" : "Paused · turn on to show subtitles"}</div>
             </div>
             <button
               className="switch"
@@ -94,25 +94,25 @@ function MenuCard() {
 }
 
 function MirrorCard() {
-  const [netflixOn, setNetflixOn] = useState(true);
+  const [playerOn, setPlayerOn] = useState(true);
   return (
     <article className="card w3">
       <div className="row">
-        <span className="eyebrow">Mirrors Netflix</span>
-        <button className="switch" role="switch" aria-checked={netflixOn} onClick={() => setNetflixOn(!netflixOn)}>
+        <span className="eyebrow">Mirrors the player</span>
+        <button className="switch" role="switch" aria-checked={playerOn} onClick={() => setPlayerOn(!playerOn)}>
           <span className="tr" />
-          <span>Netflix subtitles</span>
+          <span>Player subtitles</span>
         </button>
       </div>
       <div className="demo">
         <Film>
-          <Strip enabled={netflixOn} />
+          <Strip enabled={playerOn} />
         </Film>
       </div>
       <p>
-        {netflixOn
-          ? "The same line, in the language Netflix is set to. Turn Netflix subtitles off and nothing shows."
-          : "Netflix subtitles are off, so the strip stays away. It never adds a line of its own."}
+        {playerOn
+          ? "The same line, in the language the player is set to. Turn the player's subtitles off and nothing shows."
+          : "The player's subtitles are off, so the strip stays away. It never adds a line of its own."}
       </p>
     </article>
   );

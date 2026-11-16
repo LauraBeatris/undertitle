@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Undertitle",
   description:
-    "Netflix subtitles that stay with the picture. A Liquid Glass subtitle strip over the browser's picture-in-picture window, for macOS.",
+    "Subtitles that stay with the picture. A Liquid Glass subtitle strip over the browser's picture-in-picture window, for macOS.",
 };
 
 export const viewport: Viewport = {

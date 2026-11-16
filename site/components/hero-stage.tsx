@@ -7,7 +7,7 @@ import { ArrowLeftIcon, BackToTabIcon, CloseIcon, MoveIcon, PauseIcon, PlayIcon 
 import { setPlaying, usePlaying } from "@/lib/subtitles";
 
 type Mode = "tab" | "pip" | "closed";
-type Tab = "netflix" | "mail";
+type Tab = "player" | "mail";
 type Rect = { x: number; y: number; w: number; h: number };
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
@@ -19,7 +19,7 @@ const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
  */
 export function HeroStage({ title }: { title?: ReactNode }) {
   const [mode, setMode] = useState<Mode>("tab");
-  const [tab, setTab] = useState<Tab>("netflix");
+  const [tab, setTab] = useState<Tab>("player");
   const [ut, setUt] = useState(true);
   const [dragged, setDragged] = useState(false);
   const [showUi, setShowUi] = useState(false);
@@ -30,7 +30,7 @@ export function HeroStage({ title }: { title?: ReactNode }) {
   const videoRef = useRef<HTMLDivElement>(null);
   const slotRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLDivElement>(null);
-  const tabNetflixRef = useRef<HTMLButtonElement>(null);
+  const tabPlayerRef = useRef<HTMLButtonElement>(null);
   const tabMailRef = useRef<HTMLButtonElement>(null);
   const pipPos = useRef<{ x: number; y: number } | null>(null);
   const drag = useRef<{ ox: number; oy: number; sx: number; sy: number; moved: boolean } | null>(null);
@@ -90,7 +90,7 @@ export function HeroStage({ title }: { title?: ReactNode }) {
         x = r.x;
         y = r.y - 40;
       } else {
-        const t = rectIn((mode === "tab" ? tabMailRef : tabNetflixRef).current!);
+        const t = rectIn((mode === "tab" ? tabMailRef : tabPlayerRef).current!);
         x = t.x + t.w + 8;
         y = t.y + t.h / 2 - 15;
         if (x + hw > s.width - 8) {
@@ -152,7 +152,7 @@ export function HeroStage({ title }: { title?: ReactNode }) {
     }
   };
   const goTab = () => {
-    setTab("netflix");
+    setTab("player");
     setMode("tab");
     setPlaying(true);
   };
@@ -195,7 +195,7 @@ export function HeroStage({ title }: { title?: ReactNode }) {
           : "Picture-in-picture · no subtitles";
 
   const hintText =
-    mode === "tab" ? "Switch to Mail" : mode === "pip" ? "Drag it. Point at it." : "Open Netflix to bring it back";
+    mode === "tab" ? "Switch to Mail" : mode === "pip" ? "Drag it. Point at it." : "Open Night Train to bring it back";
   const hintGone = mode === "pip" && dragged;
 
   return (
@@ -218,9 +218,9 @@ export function HeroStage({ title }: { title?: ReactNode }) {
                 <i />
               </span>
               <div role="tablist" aria-label="Browser tabs" style={{ display: "flex", gap: 4 }}>
-                <button className="tab" role="tab" ref={tabNetflixRef} aria-selected={tab === "netflix"} onClick={goTab}>
+                <button className="tab" role="tab" ref={tabPlayerRef} aria-selected={tab === "player"} onClick={goTab}>
                   <span className="dot" aria-hidden="true" />
-                  Netflix
+                  Night Train
                 </button>
                 <button className="tab" role="tab" ref={tabMailRef} aria-selected={tab === "mail"} onClick={goPip}>
                   <span className="dot" aria-hidden="true" />
@@ -229,7 +229,7 @@ export function HeroStage({ title }: { title?: ReactNode }) {
               </div>
             </div>
             <div className="win-page">
-              <div className="pg pg-netflix">
+              <div className="pg pg-player">
                 <div id="slot" ref={slotRef} />
                 <span className="meta">Night Train · S1:E3 · The Last Platform</span>
               </div>
@@ -310,8 +310,8 @@ export function HeroStage({ title }: { title?: ReactNode }) {
           {status}
         </p>
         <p className="lead">
-          When a Netflix video pops out into picture-in-picture, its subtitles stay behind on the page. Undertitle lays a
-          Liquid Glass strip over the floating window with the same line Netflix is showing.
+          When a show pops out into picture-in-picture, many streaming sites leave its subtitles behind on the page.
+          Undertitle lays a Liquid Glass strip over the floating window with the same line the player is showing.
         </p>
       </div>
     </>
