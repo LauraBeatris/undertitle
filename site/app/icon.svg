@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Undertitle: a dark picture with a light subtitle strip at the bottom. Greys only. -->
+  <defs>
+    <linearGradient id="picture" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3c40"/>
+      <stop offset="1" stop-color="#0d0e0f"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.3" cy="0.24" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="32" height="32" rx="7.5" fill="url(#picture)"/>
+  <rect width="32" height="32" rx="7.5" fill="url(#light)"/>
+  <rect x="0.5" y="0.5" width="31" height="31" rx="7" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="6" y="20.5" width="20" height="5.5" rx="2.75" fill="#eceef0"/>
+</svg>
