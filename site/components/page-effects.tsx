@@ -1,18 +1,33 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Hides the call-to-action strip once the closing section, which repeats it, is on screen. */
+/**
+ * Hides the call-to-action strip while something that repeats it or sits under it is on screen:
+ * the closing waitlist section on the home page, and the footer on every page.
+ */
 export function PageEffects() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    const end = document.getElementById("end");
-    if (!end) return;
-    const io = new IntersectionObserver(([entry]) => document.body.classList.toggle("at-end", entry.isIntersecting), {
-      rootMargin: "0px 0px -10% 0px",
-    });
-    io.observe(end);
-    return () => io.disconnect();
-  }, []);
+    const targets = [document.getElementById("end"), document.getElementById("site-footer")].filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => (entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target)));
+        document.body.classList.toggle("at-end", visible.size > 0);
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    targets.forEach((el) => io.observe(el));
+    return () => {
+      io.disconnect();
+      document.body.classList.remove("at-end");
+    };
+  }, [pathname]);
 
   return null;
 }

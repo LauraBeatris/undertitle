@@ -99,3 +99,101 @@ export function GitHubIcon(props: IconProps) {
     </svg>
   );
 }
+
+/* ---------- section tiles: 16px line glyphs, drawn white on a small dark film tile ---------- */
+
+export function StepsIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <circle cx="3.5" cy="4" r="1.5" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="12.5" cy="12" r="1.5" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M5 4h4.5a2.5 2.5 0 0 1 0 5h-3a2.5 2.5 0 0 0 0 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M6.5 14H11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function TextSizeIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path d="M1.75 13L5.5 3l3.75 10M3.1 9.6h4.8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M10 13l2.6-6.5L15.2 13M10.95 10.75h3.3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function TagIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M2.25 3.5v3.6c0 .4.16.78.44 1.06l5.6 5.6a1.5 1.5 0 0 0 2.12 0l3.17-3.17a1.5 1.5 0 0 0 0-2.12l-5.6-5.6a1.5 1.5 0 0 0-1.06-.44H3.5c-.69 0-1.25.56-1.25 1.25z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <circle cx="5.25" cy="5.25" r="1.1" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function QuestionIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path
+        d="M8 14.25c3.45 0 6.25-2.6 6.25-5.8S11.45 2.65 8 2.65 1.75 5.25 1.75 8.45c0 1.2.4 2.33 1.08 3.25L2.25 14l2.6-.6c.94.55 2.03.85 3.15.85z"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <path d="M6.6 6.9a1.45 1.45 0 1 1 2.05 1.32c-.4.18-.65.57-.65 1v.33" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      <circle cx="8" cy="11.05" r=".8" fill="currentColor" />
+    </svg>
+  );
+}
+
+/* ---------- "steps aside when" chips ---------- */
+
+export function CursorIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path d="M3.5 2.5l9 4.1-3.9 1.3-1.3 3.9L3.5 2.5z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M8.6 7.9l3.9 3.9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function SubtitlesOffIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path d="M5 3h7.25c1.1 0 2 .9 2 2v5.5c0 .5-.18.95-.48 1.3M11 13H3.75c-1.1 0-2-.9-2-2V5.5c0-.9.6-1.66 1.4-1.9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M4.75 10h3.5M10.5 10h.75" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M2 1.75l12 12.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function GlobeIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <circle cx="8" cy="8" r="6.25" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M1.75 8h12.5M8 1.75c1.7 1.7 2.5 3.8 2.5 6.25S9.7 12.55 8 14.25C6.3 12.55 5.5 10.45 5.5 8S6.3 3.45 8 1.75z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function SwitchOffIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <rect x="1.75" y="4.25" width="12.5" height="7.5" rx="3.75" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="5.75" cy="8" r="2" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function ArrowUpRightIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
+      <path d="M5 11l6-6M6 5h5v5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}

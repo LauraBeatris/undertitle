@@ -1,0 +1,93 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { UndertitleIcon } from "@/components/icons";
+import { MANIFESTO, PIP_GUIDE } from "@/lib/routes";
+import { SITE } from "@/lib/site";
+
+/* Shared by every page. Section links point at the home page, so they work from the manifesto and guides too. */
+
+export function MenuBar() {
+  return (
+    <nav className="menubar" aria-label="Site">
+      <Link className="home" href="/#top" aria-label="Undertitle, back to top">
+        <UndertitleIcon />
+        Undertitle
+      </Link>
+      <Link href="/#how">How it works</Link>
+      <Link className="opt" href="/#details">
+        Details
+      </Link>
+      <Link className="opt" href="/#private">
+        Private
+      </Link>
+      <Link href="/#price">Price</Link>
+      <Link className="opt" href={MANIFESTO}>
+        Manifesto
+      </Link>
+      <span className="spacer" />
+      <a className="ext opt" href={SITE.repo} target="_blank" rel="noopener noreferrer">
+        GitHub
+      </a>
+    </nav>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer id="site-footer">
+      <div className="wrap">
+        <div className="foot">
+          <div>
+            <b>Undertitle</b>
+            <Link href="/#how">How it works</Link>
+            <Link href="/#details">Details</Link>
+            <Link href="/#private">Private</Link>
+          </div>
+          <div>
+            <b>Buy</b>
+            <Link href="/#price">Price</Link>
+            <Link href="/#faq">Questions</Link>
+            <Link href="/#end">Waitlist</Link>
+          </div>
+          <div>
+            <b>Read</b>
+            <Link href={MANIFESTO}>Manifesto</Link>
+            <Link href={PIP_GUIDE}>Subtitles in picture-in-picture</Link>
+          </div>
+          <div>
+            <b>Project</b>
+            <a href={SITE.repo} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <span>Early exploration</span>
+          </div>
+        </div>
+        <p className="fine">
+          Undertitle is an independent app, not affiliated with any streaming service. © 2026 Undertitle.
+        </p>
+      </div>
+      {/* the end credits: the name again, fading out the way the page started */}
+      <div className="foot-mark" aria-hidden="true">
+        undertitle
+      </div>
+    </footer>
+  );
+}
+
+export function CtaStrip() {
+  return (
+    <Link className="cta-strip" href="/#end">
+      Join the waitlist
+      <span className="sub">Coming to the Mac App Store</span>
+    </Link>
+  );
+}
+
+/** A small dark film tile that opens a section, the way an app icon opens a window. */
+export function SectionTile({ children }: { children: ReactNode }) {
+  return (
+    <span className="tile" aria-hidden="true">
+      {children}
+    </span>
+  );
+}
