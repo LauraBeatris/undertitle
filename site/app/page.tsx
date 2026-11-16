@@ -5,6 +5,7 @@ import { HowItWorks } from "@/components/how-it-works";
 import { GitHubIcon, UndertitleIcon } from "@/components/icons";
 import { PageEffects } from "@/components/page-effects";
 import { TravelLog } from "@/components/travel-log";
+import { WaitlistForm } from "@/components/waitlist-form";
 import { SITE } from "@/lib/site";
 
 const REPO = SITE.repo;
@@ -215,10 +216,8 @@ export default function Home() {
             the words stay, even after the tab is gone.
           </p>
           <h2 id="end-h">Keep the words with the picture.</h2>
+          <WaitlistForm />
           <div className="actions">
-            <a className="btn dark" href="#price">
-              Coming to the Mac App Store
-            </a>
             <a className="btn ghost" href={REPO} target="_blank" rel="noopener noreferrer">
               <GitHubIcon />
               Follow on GitHub
@@ -258,9 +257,9 @@ export default function Home() {
         </div>
       </footer>
 
-      <a className="cta-strip" href="#price">
-        Coming to the Mac App Store
-        <span className="sub">Free for 7 days, then $4.99 once</span>
+      <a className="cta-strip" href="#end">
+        Join the waitlist
+        <span className="sub">Coming to the Mac App Store</span>
       </a>
     </>
   );
