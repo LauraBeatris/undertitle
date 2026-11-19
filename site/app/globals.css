@@ -241,7 +241,6 @@ html[data-playing="false"] .film *, .viz:not(.on) * { animation-play-state: paus
   transition: opacity .22s var(--ease), transform .3s var(--ease);
 }
 .strip.is-empty { opacity: 0; transform: translateX(-50%) translateY(var(--strip-rise, 4px)); }
-.strip .lock { width: .85em; height: .85em; vertical-align: -.08em; margin-right: .45em; opacity: .85; }
 .stage .video .strip { opacity: 0; transform: translateX(-50%) translateY(var(--strip-rise, 6px)); }
 .stage[data-mode="pip"][data-ut="on"] .video .strip:not(.is-empty) { opacity: 1; transform: translateX(-50%); }
 /* while the video is still flying into picture-in-picture, the strip waits; it settles once the window lands */
@@ -341,6 +340,7 @@ html[data-playing="false"] .film *, .viz:not(.on) * { animation-play-state: paus
 .card { grid-column: span 2; border-radius: 22px; padding: 22px; display: grid; gap: 14px; align-content: start; min-width: 0; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 .card.w3 { grid-column: span 3; }
 .card.w4 { grid-column: span 4; }
+.card.w6 { grid-column: span 6; }
 .card p { color: var(--ink-2); font-size: 15.5px; max-width: 46ch; text-wrap: pretty; }
 .card .demo { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; }
 .card .demo .strip { opacity: 1; }
@@ -363,7 +363,6 @@ html[data-playing="false"] .film *, .viz:not(.on) * { animation-play-state: paus
 .hoverdemo .pip-ui .p { left: 50%; top: 50%; transform: translate(-50%, -50%); } .hoverdemo .pip-ui .p svg { width: 26px; height: 26px; }
 .menu { border-radius: 14px; padding: 6px; display: grid; gap: 1px; font: 13px/1.2 var(--f-ui); color: var(--ink); width: 100%; max-width: 300px; justify-self: center; }
 .menu .mi { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 7px; }
-.menu .mi.hl { background: rgba(127,127,127,.16); }
 .menu .sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
 .menu .k { color: var(--muted); }
 .menu hr { border: 0; height: 1px; background: var(--line); margin: 4px 10px; }
@@ -529,7 +528,7 @@ main { padding-bottom: 40px; overflow-x: clip; /* the hero's light spills past t
   .viz-panel { position: relative; top: 0; order: -1; aspect-ratio: 4 / 3; }
   .step { padding-block: 22px; }
   .bento { grid-template-columns: minmax(0, 1fr); }
-  .card, .card.w3, .card.w4 { grid-column: auto; }
+  .card, .card.w3, .card.w4, .card.w6 { grid-column: auto; }
   .price { grid-template-columns: minmax(0, 1fr); }
   .private-copy { grid-template-columns: minmax(0, 1fr); }
   .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }

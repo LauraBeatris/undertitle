@@ -29,6 +29,10 @@ const FAQ = [
     a: "Many streaming sites draw subtitles as text on the web page, not inside the video. When the video pops out into picture-in-picture, the floating window takes the picture and leaves the words behind. Undertitle reads the line from the page and lays it back under the video.",
   },
   {
+    q: "How is this different from picture-in-picture extensions?",
+    a: "Most of them move the player into a small browser window of their own, then add features on top, like translation or AI captions. Undertitle leaves your browser's picture-in-picture as it is and only carries the line the player is already showing. It's made for reading, in a typeface drawn for low-vision readers, and nothing leaves your Mac.",
+  },
+  {
     q: "Which streaming services does it work with?",
     a: "Supported services will be listed here at launch. Each one gets its own small subtitle reader, so the list can grow without changing the app.",
   },
@@ -65,7 +69,7 @@ const STEPS_ASIDE = [
 ];
 
 /* Kept in one place so the hero and the price card never disagree. */
-const FACTS = ["Mac App Store", "macOS 26+", "$4.99 once", "No account"];
+const FACTS = ["Mac App Store", "macOS 26+", `$${SITE.price} once`, "No account"];
 
 /** What search engines and answer engines read: the app, its price, and the questions above. */
 const STRUCTURED_DATA = {
@@ -206,12 +210,13 @@ export default function Home() {
             </SectionTile>
             <span className="eyebrow">Price</span>
             <h2 id="price-h">
-              Free for seven days.
+              Pay once.
               <br />
-              Then once, for good.
+              Keep it for good.
             </h2>
             <div className="big">
-              $4.99<small>one time</small>
+              ${SITE.price}
+              <small>one time</small>
             </div>
           </div>
           <ul className="glass">
@@ -220,15 +225,15 @@ export default function Home() {
               <span>Mac App Store</span>
             </li>
             <li>
-              <span>Trial</span>
-              <span>7 days from first launch</span>
-            </li>
-            <li>
-              <span>After that</span>
-              <span>One in-app unlock</span>
+              <span>Payment</span>
+              <span>Once, when you download</span>
             </li>
             <li>
               <span>Subscription</span>
+              <span>None</span>
+            </li>
+            <li>
+              <span>In-app purchases</span>
               <span>None</span>
             </li>
             <li>

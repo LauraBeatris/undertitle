@@ -14,7 +14,7 @@ export const SITE = {
     "Undertitle puts subtitles back on your browser's picture-in-picture window: a Liquid Glass strip for macOS that shows each line under the floating video.",
   tagline: "Subtitles that stay with the picture.",
 
-  price: "4.99",
+  price: "1.99",
   currency: "USD",
   requires: "macOS 26 or later",
 } as const;

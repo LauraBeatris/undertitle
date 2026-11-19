@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import { Film, Strip } from "@/components/film";
-import { BackToTabIcon, CloseIcon, LockIcon, PauseIcon } from "@/components/icons";
+import { BackToTabIcon, CloseIcon, PauseIcon } from "@/components/icons";
 
 const SIZES = [
   { label: "Small", value: 0.82, glyph: 11 },
@@ -73,16 +73,6 @@ function MenuCard() {
           </div>
           <hr />
           <div className="mi">
-            <span className="k" style={{ fontSize: 12 }}>
-              6 days left in your trial
-            </span>
-          </div>
-          <div className="mi hl">
-            <span>Unlock Undertitle</span>
-            <span className="k">$4.99</span>
-          </div>
-          <hr />
-          <div className="mi">
             <span>Settings…</span>
             <span className="k">⌘ ,</span>
           </div>
@@ -147,7 +137,7 @@ export function Details() {
         </p>
       </article>
       <MirrorCard />
-      <article className="card w3">
+      <article className="card w6">
         <span className="eyebrow">Your browser</span>
         <div className="names">
           {["Chrome", "Dia", "Arc", "Brave", "Edge"].map((name) => (
@@ -155,18 +145,6 @@ export function Details() {
           ))}
         </div>
         <p>One extension covers the Chromium family. Safari keeps its own picture-in-picture window and may come later.</p>
-      </article>
-      <article className="card w3">
-        <span className="eyebrow">After the trial</span>
-        <div className="demo">
-          <Film>
-            <Strip style={{ "--ut-size": 0.9 } as CSSProperties}>
-              <LockIcon className="lock" />
-              Unlock Undertitle to keep subtitles here
-            </Strip>
-          </Film>
-        </div>
-        <p>Picture-in-picture still opens. The strip says what happened, so the app never looks broken.</p>
       </article>
     </div>
   );
