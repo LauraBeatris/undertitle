@@ -17,4 +17,7 @@ export const SITE = {
   price: "1.99",
   currency: "USD",
   requires: "macOS 26 or later",
+
+  /** A Resend inbox, and the address the waitlist emails come from, so replies land in the same place. */
+  email: "hello@undertitle.app",
 } as const;

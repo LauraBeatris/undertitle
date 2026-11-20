@@ -419,6 +419,8 @@ html[data-playing="false"] .film *, .viz:not(.on) * { animation-play-state: paus
 .faq details[open]:not([data-closing]) summary::after { transform: rotate(225deg) translate(-2px, -2px); }
 .faq .answer { overflow: hidden; }
 .faq details p { padding: 0 4px 24px; color: var(--ink-2); max-width: 62ch; }
+.faq-more { margin-top: 28px; padding-inline: 4px; color: var(--muted); }
+.faq-more a { color: var(--ink); text-underline-offset: 3px; }
 
 /* end */
 .end { text-align: center; padding-block: clamp(110px, 15vw, 200px) clamp(60px, 8vw, 100px); display: grid; gap: 26px; justify-items: center; }
@@ -463,6 +465,7 @@ footer { border-top: 1px solid var(--line); padding-block: 40px calc(24px + env(
 .foot a { text-decoration: none; display: block; }
 .fine { margin-top: 36px; font: 13px/1.6 var(--f-display); color: var(--muted); }
 .foot span { display: block; }
+.foot .mail { overflow-wrap: anywhere; }
 /* the end credits: the name once more, too big to read as anything but a sign-off, fading into the page */
 .foot-mark {
   margin: clamp(28px, 4vw, 48px) auto 0; padding-inline: var(--gutter-l) var(--gutter-r);

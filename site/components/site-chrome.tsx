@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { UndertitleIcon } from "@/components/icons";
 import { MANIFESTO, PIP_GUIDE } from "@/lib/routes";
+import { SITE } from "@/lib/site";
 
 /* Shared by every page. Section links point at the home page, so they work from the manifesto and guides too. */
 
@@ -41,6 +42,9 @@ export function SiteFooter() {
             <Link href="/#how">How it works</Link>
             <Link href="/#details">Details</Link>
             <Link href="/#private">Private</Link>
+            <a className="mail" href={`mailto:${SITE.email}`}>
+              {SITE.email}
+            </a>
           </div>
           <div>
             <b>Buy</b>

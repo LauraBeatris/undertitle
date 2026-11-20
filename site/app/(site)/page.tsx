@@ -257,6 +257,9 @@ export default function Home() {
             <FaqItem key={q} question={q} answer={a} defaultOpen={i === 0} />
           ))}
         </div>
+        <p className="faq-more">
+          Something else? Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
       </section>
 
       <section className="end wrap" id="end" aria-labelledby="end-h">
