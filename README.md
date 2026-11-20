@@ -26,7 +26,9 @@ It lives in the menu bar. No Dock icon, no window. It only appears while a video
 4  a liquid glass strip settles over the video
 ```
 
-The connection is a WebSocket that never leaves your Mac. The strip shows exactly the line the player is showing, lets every click pass through, and fades when the cursor is over the window, so the browser's own controls stay in reach.
+The connection is a WebSocket that never leaves your Mac. Only the line, its time in the video, and the size of the floating window cross it: no URLs, titles or ids. The strip shows exactly the line the player is showing, lets every click pass through, and fades when the cursor is over the window, so the browser's own controls stay in reach.
+
+The app asks for no permissions. It finds the floating window by its shape and layer, never by reading window titles, so it needs neither Screen Recording nor Accessibility.
 
 If the player's subtitles are off, nothing shows. The language is whatever the player is set to.
 
@@ -34,13 +36,43 @@ If the player's subtitles are off, nothing shows. The language is whatever the p
 
 ### where it runs
 
-Streaming sites in Chromium browsers (Chrome, Dia, Arc, Brave, Edge), through one extension. Each service gets its own small subtitle reader.
-macOS 26 and later.
+Streaming sites in Chromium browsers (Chrome, Dia, Arc, Brave, Edge), through one extension. Each service gets its own small subtitle reader, so the list can grow without changing the app. Safari draws its picture-in-picture window differently and may come later.
+
+macOS 26 and later, because the strip is made of Liquid Glass and has no fallback look.
+
+&nbsp;
+
+### price
+
+$1.99 once, on the Mac App Store. No account, no subscription.
+
+&nbsp;
+
+### what's here
+
+| Folder | What it is |
+| --- | --- |
+| [`app/`](app) | The Mac app. Swift, generated with XcodeGen. Its README covers building, the tests, and trying it without the extension. |
+| [`extension/`](extension) | The browser extension. TypeScript, Manifest V3. Its README covers building, loading it unpacked, and the hand test on the real player. |
+| [`docs/protocol.md`](docs/protocol.md) | The contract between the two: every frame that crosses the local connection. |
+| [`site/`](site) | The landing page at [undertitle.app](https://undertitle.app), with the waitlist, the manifesto and the guide. Next.js. |
+
+Each folder stands on its own, with its own build.
 
 &nbsp;
 
 ### status
 
-Early exploration. No app yet. The landing page lives in [`site/`](site).
+The app and the extension are both built and tested, but only against fakes: the extension against a fake player page and a fake app, the app against a fake extension and a test picture-in-picture window. The two haven't run together on the real player yet.
 
-The next step is a small spike extension that logs each subtitle line from a streaming player while the video plays in picture-in-picture with its tab in the background, to learn whether the words keep arriving when no one is looking.
+The next step is the extension's hand test on the real player in Dia (see [`extension/README.md`](extension/README.md)). The part that matters most is the six-minute stretch with the player's tab hidden, to learn whether the words keep arriving when no one is looking.
+
+Not built yet: onboarding, a settings window, launch at login, the App Store purchase and listing. Only the launch service has a subtitle reader, and Chrome, Arc, Brave and Edge are untested.
+
+The landing page is live and collecting a waitlist in Resend. Everyone on it gets one note on launch day.
+
+&nbsp;
+
+### source
+
+Undertitle is closed source. This repository is private.
