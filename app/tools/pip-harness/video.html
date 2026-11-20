@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>pip test</title>
+<body style="margin:0;background:#222;color:#eee;font:14px system-ui">
+<canvas id=c width=1280 height=720 style="display:none"></canvas>
+<video id=v autoplay muted playsinline style="width:640px"></video>
+<select id=s><option>one<option>two<option>three</select>
+<button id=b title="a tooltip for the heuristic test">hover me</button>
+<script>
+const c = document.getElementById('c'), v = document.getElementById('v'), ctx = c.getContext('2d');
+let t = 0;
+function draw(){ t++; ctx.fillStyle = `hsl(${t%360} 60% 35%)`; ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle='#fff'; ctx.font='60px system-ui'; ctx.fillText(`${c.width}x${c.height} frame ${t}`, 40, 100);
+  requestAnimationFrame(draw); }
+draw();
+v.srcObject = c.captureStream(30);
+window.setAspect = (w,h) => { c.width = w; c.height = h; };
+</script>

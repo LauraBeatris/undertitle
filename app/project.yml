@@ -1,0 +1,68 @@
+name: Undertitle
+options:
+  bundleIdPrefix: app.undertitle
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Signed to run locally. No team: release signing is set up elsewhere.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+targets:
+  Undertitle:
+    type: application
+    platform: macOS
+    sources:
+      - path: Undertitle
+    info:
+      path: Undertitle/Info.plist
+      properties:
+        CFBundleDisplayName: Undertitle
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.entertainment
+        # Fonts sit at the root of Resources.
+        ATSApplicationFontsPath: "."
+    entitlements:
+      path: Undertitle/Undertitle.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.server: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.undertitle.Undertitle
+        PRODUCT_NAME: Undertitle
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: YES
+  UndertitleTests:
+    type: bundle.unit-test
+    platform: macOS
+    # No host app: the tests compile the pure sources themselves, so running them
+    # never launches the app or takes its port.
+    sources:
+      - path: UndertitleTests
+      - path: Undertitle/Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.undertitle.UndertitleTests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Undertitle:
+    build:
+      targets:
+        Undertitle: all
+        UndertitleTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - UndertitleTests
