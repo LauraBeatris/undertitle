@@ -1,0 +1,66 @@
+<!doctype html>
+<!--
+  A stand-in for the player, for the end-to-end test. It copies what matters
+  about the real one: the <video> has picture-in-picture disabled, and each
+  subtitle line is drawn as page text inside one container that stays mounted.
+  The test drives the lines through window.fakePlayer.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Fake player</title>
+    <style>
+      body { margin: 0; background: #000; color: #fff; font: 16px system-ui; }
+      .stage { position: relative; width: 640px; height: 360px; }
+      video { width: 100%; height: 100%; }
+      .player-timedtext { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="stage" data-uia="player">
+      <video id="video" muted playsinline disablepictureinpicture></video>
+      <div class="player-timedtext"></div>
+    </div>
+    <script>
+      const video = document.getElementById('video');
+      const timedText = document.querySelector('.player-timedtext');
+
+      // A video that needs no media file: a canvas stream.
+      const canvas = Object.assign(document.createElement('canvas'), { width: 640, height: 360 });
+      const context = canvas.getContext('2d');
+      setInterval(() => {
+        context.fillStyle = '#123';
+        context.fillRect(0, 0, 640, 360);
+        context.fillStyle = '#fff';
+        context.fillText(String(performance.now() | 0), 20, 90);
+      }, 100);
+      video.srcObject = canvas.captureStream(10);
+      video.play();
+
+      window.fakePlayer = {
+        // Each row is its own block, as when two people speak at once.
+        show(rows) {
+          timedText.replaceChildren(
+            ...rows.map((row) => {
+              const container = document.createElement('div');
+              container.className = 'player-timedtext-text-container';
+              const outer = document.createElement('span');
+              const inner = document.createElement('span');
+              inner.textContent = row;
+              outer.append(inner);
+              container.append(outer);
+              return container;
+            }),
+          );
+        },
+        clear() {
+          timedText.replaceChildren();
+        },
+        // The real player may switch picture-in-picture off again at any time.
+        disablePictureInPicture() {
+          video.disablePictureInPicture = true;
+        },
+      };
+    </script>
+  </body>
+</html>
