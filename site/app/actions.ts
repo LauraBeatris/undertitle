@@ -1,10 +1,8 @@
 "use server";
 
-import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { Resend, type ErrorResponse } from "resend";
 import { createLimiter } from "@/lib/rate-limit";
-import { WAITLIST_EMAIL_HTML, WAITLIST_EMAIL_SUBJECT, WAITLIST_EMAIL_TEXT } from "@/lib/waitlist-email";
 
 export type WaitlistState =
   | { status: "idle" }
@@ -28,13 +26,19 @@ async function visitor(): Promise<string> {
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
 }
 
+/** The browser's first language, narrowed to the ones the welcome note is written in. */
+async function locale(): Promise<"pt" | "en"> {
+  const first = (await headers()).get("accept-language")?.split(",")[0]?.trim().toLowerCase() ?? "";
+  return first.startsWith("pt") ? "pt" : "en";
+}
+
 function failed(step: string, error: ErrorResponse, email: string): WaitlistState {
   console.error(`[waitlist] could not ${step}:`, error.name, error.message);
   return { status: "error", message: TRY_AGAIN, email };
 }
 
 /**
- * Adds an email to the waitlist, which lives in Resend as contacts in one segment, and sends the welcome note.
+ * Adds an email to the waitlist, which lives in Resend as contacts in one segment, and starts the welcome note.
  * The answer is the same whether the address is new or already on the list, so the form can't be used to look people up.
  */
 export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Promise<WaitlistState> {
@@ -48,15 +52,14 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.WAITLIST_FROM;
   const segmentId = process.env.RESEND_WAITLIST_SEGMENT_ID;
 
-  if (!apiKey || !from || !segmentId) {
+  if (!apiKey || !segmentId) {
     if (process.env.NODE_ENV !== "production") {
       console.info(`[waitlist] not configured, so ${email} was not saved. See .env.example.`);
       return { status: "joined" };
     }
-    console.error("[waitlist] RESEND_API_KEY, WAITLIST_FROM or RESEND_WAITLIST_SEGMENT_ID is not set.");
+    console.error("[waitlist] RESEND_API_KEY or RESEND_WAITLIST_SEGMENT_ID is not set.");
     return { status: "error", message: "The waitlist isn't open yet. Try again soon.", email };
   }
 
@@ -81,13 +84,12 @@ export async function joinWaitlist(_prev: WaitlistState, formData: FormData): Pr
     return failed("look up contact", memberships.error, email);
   }
 
-  // The key keeps a double submit from sending the note twice.
-  const sent = await resend.emails.send(
-    { from, to: email, subject: WAITLIST_EMAIL_SUBJECT, html: WAITLIST_EMAIL_HTML, text: WAITLIST_EMAIL_TEXT },
-    { idempotencyKey: `waitlist-welcome/${createHash("sha256").update(email).digest("hex")}` },
-  );
+  // The welcome note is the "Undertitle waitlist welcome" automation in Resend, which this event starts.
+  // It saves the language on the contact and sends the note in English or Portuguese. The copy lives in
+  // the Resend templates "undertitle-waitlist-welcome-en" and "-pt", so it changes there, without a deploy.
+  const started = await resend.events.send({ event: "waitlist.joined", email, payload: { locale: await locale() } });
   // They are on the list either way; a missed welcome isn't worth failing the signup for.
-  if (sent.error) console.error("[waitlist] could not send welcome:", sent.error.name, sent.error.message);
+  if (started.error) console.error("[waitlist] could not start welcome:", started.error.name, started.error.message);
 
   return { status: "joined" };
 }
