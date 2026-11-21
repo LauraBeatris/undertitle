@@ -26,6 +26,19 @@ final class AppModel {
     private(set) var isShowingLine = false
     private(set) var browserName: String?
 
+    // Setting up.
+    private(set) var setup: SetupProgress {
+        didSet {
+            UserDefaults.standard.set(setup.hasConnectedExtension, forKey: Keys.extensionConnected)
+            UserDefaults.standard.set(setup.hasShownLine, forKey: Keys.lineShown)
+        }
+    }
+    private(set) var opensAtLogin = LoginItem.isEnabled
+    /// The browser links open in, which decides the pop-out tip.
+    let defaultBrowserID: String? = NSWorkspace.shared.urlForApplication(toOpen: URL(string: "https://undertitle.app")!)
+        .flatMap { Bundle(url: $0)?.bundleIdentifier }
+
+    @ObservationIgnored private let setupWindow = SetupWindow()
     @ObservationIgnored private var hub = Hub()
     @ObservationIgnored private let server = SubtitleServer()
     @ObservationIgnored private let tracker = PiPTracker()
@@ -36,17 +49,54 @@ final class AppModel {
     private enum Keys {
         static let isEnabled = "isEnabled"
         static let textSize = "textSize"
+        static let extensionConnected = "setup.extensionConnected"
+        static let lineShown = "setup.lineShown"
+        static let setupSeen = "setup.seen"
     }
 
     init() {
         let defaults = UserDefaults.standard
         isEnabled = defaults.object(forKey: Keys.isEnabled) as? Bool ?? true
         textSize = defaults.string(forKey: Keys.textSize).flatMap(TextSize.init) ?? .medium
+        setup = SetupProgress(
+            hasConnectedExtension: defaults.bool(forKey: Keys.extensionConnected),
+            hasShownLine: defaults.bool(forKey: Keys.lineShown)
+        )
 
         server.onEvent = { [weak self] in self?.handle($0) }
         tracker.onChange = { [weak self] _ in self?.refresh() }
         tracker.onClickInside = { [weak self] in self?.strip.reassertOrder() }
+        setupWindow.onClose = { UserDefaults.standard.set(true, forKey: Keys.setupSeen) }
         server.start()
+
+        // The window opens by itself only until the person has closed it once. After that the
+        // menu offers it while setup is unfinished, so a launch at login never pops it up.
+        NotificationCenter.default.addObserver(forName: NSApplication.didFinishLaunchingNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                guard let self, !self.setup.isComplete, !UserDefaults.standard.bool(forKey: Keys.setupSeen) else { return }
+                self.showSetup()
+            }
+        }
+    }
+
+    // MARK: - Setup
+
+    func showSetup() {
+        setupWindow.show(model: self)
+    }
+
+    func setOpensAtLogin(_ isOn: Bool) {
+        do {
+            try LoginItem.set(isOn)
+        } catch {
+            Logger(subsystem: Log.subsystem, category: "setup").error("Open at login: \(error.localizedDescription, privacy: .public)")
+        }
+        opensAtLogin = LoginItem.isEnabled
+    }
+
+    /// The person can change it in System Settings too.
+    func refreshLoginItem() {
+        opensAtLogin = LoginItem.isEnabled
     }
 
     // MARK: - Socket
@@ -93,6 +143,7 @@ final class AppModel {
     /// Brings the tracker and the strip in line with what the socket and the settings say.
     private func refresh() {
         isExtensionConnected = hub.isExtensionConnected
+        if isExtensionConnected, !setup.hasConnectedExtension { setup.hasConnectedExtension = true }
 
         guard isEnabled, case .floating(let size, let line) = hub.presentation else {
             if case .floating = hub.presentation { isVideoFloating = true } else { isVideoFloating = false }
@@ -109,6 +160,7 @@ final class AppModel {
         strip.update(window: window, line: StripLayout.displayText(for: line), size: textSize)
         isWindowFound = window != nil
         isShowingLine = strip.isShowingLine
+        if isShowingLine, !setup.hasShownLine { setup.hasShownLine = true }
         if let window { browserName = window.ownerName }
     }
 

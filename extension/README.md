@@ -263,7 +263,9 @@ tab that is playing with sound, and to ask before the first time.
 - **No resizes in Dia.** The floating window's `resize` event never fires,
   and its size never updates, so the app only gets the size from the
   pop-out. That size is in page units, 1.176× smaller than the window on
-  screen in Dia.
+  screen in Dia. In practice this is harmless: the app follows the window
+  on its own, and the strip kept up with every resize in the joint hand
+  test (see `app/README.md`).
 - **The button's window doesn't last in Dia.** A window opened by the
   button or ⌥⇧P can close within seconds, or be replaced when the tab is
   hidden. Dia's own window, opened when the tab is hidden, is the one that

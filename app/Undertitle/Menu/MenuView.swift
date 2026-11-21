@@ -14,12 +14,38 @@ struct MenuView: View {
             separator
             connection
             separator
+            general
+            separator
             MenuRow(title: "Quit Undertitle", shortcut: "⌘ Q") { NSApplication.shared.terminate(nil) }
                 .keyboardShortcut("q")
                 .padding(.top, 5)
         }
         .padding(5)
         .frame(width: 280)
+        .onAppear { model.refreshLoginItem() }
+    }
+
+    private var general: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            if !model.setup.isComplete {
+                MenuRow(title: "Finish setting up…", shortcut: "") { model.showSetup() }
+            }
+            HStack {
+                Text("Open at login")
+                Spacer(minLength: 8)
+                Toggle("Open at login", isOn: Binding(
+                    get: { model.opensAtLogin },
+                    set: { model.setOpensAtLogin($0) }
+                ))
+                .toggleStyle(.switch)
+                .controlSize(.mini)
+                .labelsHidden()
+            }
+            .font(.system(size: 13))
+            .frame(height: 24)
+            .padding(.horizontal, 9)
+        }
+        .padding(.vertical, 5)
     }
 
     private var header: some View {

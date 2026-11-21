@@ -63,13 +63,15 @@ Each folder stands on its own, with its own build.
 
 ### status
 
-The app and the extension are both built and tested against fakes: the extension against a fake player page and a fake app, the app against a fake extension and a test picture-in-picture window. The two haven't run together on the real player yet.
+The app and the extension are both built and tested against fakes: the extension against a fake player page and a fake app, the app against a fake extension and a test picture-in-picture window.
 
-The extension has also passed its hand test on the real player in Dia, against a stand-in for the app. With the player's tab hidden, the words kept arriving for 7 minutes, in step with the picture, with no throttling after the five-minute mark. Dia pops the video out by itself when you leave its tab, and that window lasts. The window opened by the button doesn't hold as well. Resizes never reach the extension. Details are in [`extension/README.md`](extension/README.md).
+The extension has also passed its hand test on the real player in Dia, against a stand-in for the app. With the player's tab hidden, the words kept arriving for 7 minutes, in step with the picture, with no throttling after the five-minute mark. Dia pops the video out by itself when you leave its tab, and that window lasts. Resizes never reach the extension. Details are in [`extension/README.md`](extension/README.md).
 
-The next step is to run the real app and the extension together on the real player.
+The two have now run together on the real player in Dia, and every step passed. The strip appeared within 150 ms of the pop-out and kept to the window's foot through drags, resizes and desktop swipes, which the app follows on its own. It came back within 3 seconds of the app restarting mid-video. Details are in [`app/README.md`](app/README.md).
 
-Not built yet: onboarding, a settings window, launch at login, the App Store purchase and listing. Only the launch service has a subtitle reader, and Chrome, Arc, Brave and Edge are untested.
+The app now walks people through setting it up: a window that ticks off adding the extension and floating a first video as it sees them happen, with an "Open at login" switch. Its "Add the extension" button opens undertitle.app/extension, which points to the waitlist until the extension has a store listing.
+
+Not built yet: the extension's store listing, a settings window, the App Store purchase and listing. Only the launch service has a subtitle reader, and Chrome, Arc, Brave and Edge are untested.
 
 The landing page is live and collecting a waitlist in Resend. Everyone on it gets one note on launch day.
 

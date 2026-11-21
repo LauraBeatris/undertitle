@@ -50,9 +50,10 @@ points).
 xcodebuild -project Undertitle.xcodeproj -scheme Undertitle -derivedDataPath build test
 ```
 
-Swift Testing, 51 tests, for the parts with no window server in them: frame decoding, the
+Swift Testing, 60 tests, for the parts with no window server in them: frame decoding, the
 `Origin` rule, the protocol's rules including the 45 s timeout, the picture-in-picture
-heuristic, coordinate conversion, strip layout and the polling policy. The test bundle
+heuristic, coordinate conversion, strip layout, the polling policy, and setup's steps and
+pop-out tip. The test bundle
 compiles `Undertitle/Core` itself and has no host app, so running the tests never launches
 the app or takes its port.
 
@@ -89,6 +90,36 @@ The strip should sit 18 pt above the foot of the floating window, follow it when
 resizes, fade while the pointer is over the window, and go away on `pip` false, on
 disconnect, when the window closes, and after 45 s of silence.
 
+## Hand test with the extension: Dia, 21 November 2026
+
+The real app and the real extension (a plain build, not a debug one), on the real player in
+Dia, read from the app's log. Same steps as the extension's hand test, with the app in place
+of the listener.
+
+| Step | Result |
+| --- | --- |
+| Pop out by leaving the tab | ✓ The extension's `pip` frame arrived, and the app found Dia's window 116 ms later, the only candidate. The strip followed Dia's pop-out animation frame by frame. |
+| Lines | ✓ Each line and each clear in step with the player, two-speaker lines as two rows. |
+| Drag, resize, swipe desktops | ✓ 450 samples, every one with the strip 18 pt above the foot and centred to within half a point. Polled at about 60 Hz while moving. No lag, wobble or flicker by eye. |
+| Hover and click | ✓ The strip dims to 16% under the pointer and goes clear during a click or drag. The window's own buttons work. |
+| Text size | ✓ Takes effect at once, and survives a restart. |
+| Back to the player tab | ✓ `pip` false, and the strip goes. |
+| Pop out with the button | ✓ Found 150 ms after the pop-out. This time the window held, through a tab switch too. |
+| Quit the app for 10 s mid-video | ✓ The extension reconnected 2.3 s after the app was back, replayed `pip` and the line, and the app found the same window 12 ms later. |
+
+What it shows:
+
+- **Resizes don't need the extension.** Dia never reports them (see the extension's Known
+  gaps), but the app follows the window itself, so the strip keeps up anyway.
+- **The reported size is off by 1.176×, and it doesn't matter.** Dia reports 546×307 for a
+  642×361 window. That's far outside the 2 pt tolerance, but Dia is a known browser and its
+  window was the only candidate each time. It would only matter with two floating windows
+  at once.
+- **A refused connection looks like a broken extension.** While the app isn't running, each
+  retry adds `ERR_CONNECTION_REFUSED` to the extension's Errors list in
+  `chrome://extensions`. The browser logs it, so the extension can't catch it. Worth
+  knowing for support.
+
 ## How it works
 
 ```
@@ -104,6 +135,8 @@ Undertitle/
   PiP/         reading the window list, and the tracker
   Strip/       the panel and the glass
   Menu/        the menu bar menu
+  Setup/       the setup window
+  LoginItem.swift       opening at login, through the system's login items
   AppModel.swift        ties the socket, the tracker, the strip and the settings together
 ```
 
@@ -128,6 +161,25 @@ glass is laid out at its foot. Clear Liquid Glass with a dark veil under white t
 glass re-renders whenever the picture behind it changes brightness, which over video cost
 about 5% of a core, against about 0.5% this way.
 
+**Setting up.** The one window the app has. It opens by itself at launch until the person
+closes it once; after that the menu offers "Finish setting up…" until setup is done, so a
+launch at login never pops it up. Two steps tick themselves: the extension checking in, and
+the first line on the strip (`Core/Setup.swift`). Both are remembered, so the first stays
+ticked while no player tab is open. The pop-out tip follows the default browser: in Dia,
+switch tabs; elsewhere, the toolbar button or ⌥⇧P. "Add the extension" opens
+`https://undertitle.app/extension`, so the store link can change without a new app.
+
+**Opening at login.** Off until the person turns it on, in the setup window or the menu.
+`SMAppService.mainApp`; if macOS wants approval, the Login Items settings open.
+
+To see setup again from the start:
+
+```bash
+defaults delete app.undertitle.Undertitle setup.seen
+defaults delete app.undertitle.Undertitle setup.extensionConnected
+defaults delete app.undertitle.Undertitle setup.lineShown
+```
+
 ## Not built yet
 
-Onboarding, a settings window, launch at login, the App Store purchase and metadata.
+A settings window, the App Store purchase and metadata.
