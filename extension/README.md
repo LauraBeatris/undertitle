@@ -46,6 +46,49 @@ It needs a Chromium from Playwright. If none is found:
 npx playwright-core install chromium
 ```
 
+## Debug builds
+
+For hand tests only. Never load one for everyday use or ship one.
+
+```bash
+UNDERTITLE_DEBUG=1 npm run build
+```
+
+A debug build also sends `debug` frames, which are not part of the protocol.
+Only a debug build creates them, and only a relay built that way lets them
+through. Run it against `npm run listen`, not the app. Each frame holds fixed
+names, counts and true/false values, never anything from the page.
+
+| `event` | When | Tells you |
+| --- | --- | --- |
+| `enter`, `leave` | picture-in-picture starts or ends | for a leave, the `cause`: `leave-event` (the browser ended it), `video-swapped`, `no-player`, `pagehide` or `stopped` |
+| `tick` | every 15 s while floating | gaps longer than 15 s mean the browser is slowing the hidden tab |
+| `resize`, `size-drift` | the window's resize event, or a size change without one | whether the app hears about resizes |
+| `page` | the probe noticed something | see below |
+
+Every frame also says what the browser has in picture-in-picture (`pip`:
+`ours`, `other` or `none`), how many videos the page has, and whether the tab
+is hidden.
+
+**The probe** (`src/page-probe.ts`) runs in the page's own world, before the
+player's scripts, because the content script can't see the player's calls. Its
+`page` frames carry `what`:
+- **The player's own calls:** `page-exit-pip`, `page-request-pip`,
+  `page-pause-pip-video`
+- **The browser calling the player's media session handlers:**
+  `session-play`, `session-pause`. These come from a button on the floating
+  window or a media key.
+- **The video's events:** `video-pause`, `video-emptied`,
+  `video-enter-pip`, `video-leave-pip`, and others
+- **The tab:** `hidden`, `visible`
+
+`ms` is the time since the tab was hidden.
+
+`UNDERTITLE_NO_AUTO_PIP=1` leaves out the automatic picture-in-picture handler,
+to tell its effects apart from the browser's.
+
+`npm run test:debug` checks a debug build end to end against the fake player.
+
 ## Load it in Dia
 
 1. Run `npm run build`.
@@ -65,6 +108,9 @@ extension's card, then reload the player tab.
 
 - On a player tab, click the Undertitle button or press ⌥⇧P. The video pops
   out into picture-in-picture. Do it again to put it back.
+- In Dia, you can also just switch to another tab while the video plays. Dia
+  pops it out by itself, and that window lasts. It closes when you come back
+  to the player's tab.
 - The button's badge tells you whether the Mac app is reachable. No badge:
   fine. An amber **!**: a video is open but the app isn't answering. Hover the
   button for the sentence.
@@ -113,6 +159,43 @@ To watch the service worker: `chrome://extensions` → Undertitle → **service
 worker**. Don't leave that inspector open during step 6; an open inspector
 keeps the worker alive and hides restarts.
 
+### Results: Dia, 20–21 November 2026
+
+Run against `npm run listen` with a debug build. The final 7-minute stretch was
+driven by an agent with no one touching the Mac.
+
+| Step | Result |
+| --- | --- |
+| 1–3 | ✓ Lines arrive and clear as expected, two-speaker lines as two rows. |
+| 2 | ✓ The button and ⌥⇧P each worked first time. The window they open is shaky in Dia, though (see below). |
+| 4 | ✗ Resizing the floating window gives no resize event, and its reported size never changes. |
+| 5 | ✓ ⌥⇧P out, in and out again. Lines resume each time. |
+| 6 | ✓ **7 minutes hidden, 208 lines.** 35 of those came after the 5-minute mark. Ticks stayed exactly 15 s apart. The clock and the video's time stayed within half a second of each other. Every gap matched a pause in the dialogue. |
+| 7 | ✓ Reconnects within a second when the listener restarts. |
+
+What happens in Dia:
+
+- **Dia opens its own floating window when the tab is hidden.** It calls the
+  player's play handler and opens picture-in-picture within 30 ms of the tab
+  being hidden, with or without the extension's automatic handler. That
+  window is the one that lasts.
+- **It closes when the tab is back in view.** That's how automatic
+  picture-in-picture is meant to work. Switching back to Dia while the player
+  is the tab in front counts as well. Every closure the probe saw came with
+  the tab becoming visible, or with someone using the window's buttons.
+- **The player never ends it.** Across every run, the probe saw no call from
+  the player to exit picture-in-picture and no pause it made on its own.
+- **A window opened by the button or ⌥⇧P doesn't last.** Each time, Dia
+  marked the page hidden about 1 s after the pop-out. Once, the window closed
+  2 s after opening while the tab was still in front. Earlier, Dia closed it
+  and opened its own when the tab was hidden.
+- **Sizes are in different units.** The reported size was 1.176× smaller than
+  the window on screen in every run (783×440 against 921×518), probably page
+  zoom. The shape matches.
+
+A plain video page served as the control: picture-in-picture opened by hand
+there stayed up with the tab hidden.
+
 ## How it's put together
 
 | File | Job |
@@ -124,6 +207,7 @@ keeps the worker alive and hides restarts.
 | `src/readers/reader.ts` | The reader interface and text normalisation. |
 | `src/readers/timed-text.ts` | The reader for the launch player. |
 | `src/content.ts` | Entry: runs the content script with that reader. |
+| `src/page-probe.ts` | Debug builds only. Runs in the page's own world and notes what the player does (see "Debug builds"). |
 
 **Adding a service.** Write a reader (four small functions: is this a player
 page, find the video, find the subtitle element, read the line), add an entry
@@ -138,8 +222,23 @@ the worker) and resends `pip` and the current line; the worker reconnects the
 socket and replays them after `hello`. While the app isn't running, the worker
 is allowed to idle out and is restarted the same way.
 
-**Permissions.** `scripting` (to run the toggle in the player tab on a click)
-and host access to the player's site. The socket to `127.0.0.1` needs none.
+**Surviving installs and updates.** The browser adds content scripts only to
+pages loaded after an install or update. A copy left in a tab from before an
+update is cut off from the extension: `chrome.runtime.id` goes away and every
+extension call throws. So on install and update, the service worker puts a
+fresh copy into each open player tab. The old copy notices it's cut off, stops
+without an error, and leaves the page's media session to the new copy. The
+new copy speaks from the next picture-in-picture on, because it can't learn
+the size of a window that was already open (see Known gaps). The end-to-end
+test reloads the extension mid picture-in-picture to check this.
+
+Found in the hand test: before this, an update left open player tabs silent
+until they were reloaded, and the old copy logged "Extension context
+invalidated" as an uncaught error.
+
+**Permissions.** `scripting` (to run the toggle in the player tab on a click,
+and to put the script back into open player tabs after an update) and host
+access to the player's site. The socket to `127.0.0.1` needs none.
 
 ## Automatic picture-in-picture
 
@@ -147,26 +246,33 @@ The content script registers a `mediaSession` `enterpictureinpicture` action
 handler for the player's video. Browsers that support it can then pop the
 video out on their own when you switch tabs, without the button.
 
-What was found: registering the handler from the content script is clean (one
-call, no page-world script), and it does no harm where the action is unknown.
-Whether a browser acts on it could **not** be verified here: headless Chromium
-never hides a tab, so the test can't trigger it, and it wasn't tried on the
-real player. Chrome is understood to offer this only for a tab that is playing
-with sound, and to ask before the first time. Dia may have its own behaviour.
-Treat it as a bonus until step 6 of the hand test says otherwise; the button
-and ⌥⇧P are the supported way in.
+Registering the handler from the content script is clean: one call, no
+page-world script, and it does no harm where the action is unknown.
+
+**In Dia it isn't needed.** Dia opens picture-in-picture by itself when a
+playing video's tab is hidden, with or without this handler. A build with the
+handler left out (`UNDERTITLE_NO_AUTO_PIP=1`) behaved the same. In the hand
+test, switching tabs was the most dependable way in, more so than the button
+(see the results).
+
+**In Chrome it's untested.** Chrome is understood to offer this only for a
+tab that is playing with sound, and to ask before the first time.
 
 ## Known gaps
 
-- **Only tested against the fake player.** Everything the end-to-end test
-  covers ran in headless Chromium against `test/e2e/player.html`. Not yet run
-  on the real player or in Dia: the subtitle element's selector in this build,
-  the toolbar click and ⌥⇧P, picture-in-picture window resize, the 6-minute
-  hidden stretch, and automatic picture-in-picture.
-- **User activation.** The test presses the toolbar button through the
-  DevTools protocol, and headless Chromium also allowed picture-in-picture
-  without any click, so it can't show that a real click's activation reaches
-  the page. The spike's popup button used the same route and worked in Dia.
+- **No resizes in Dia.** The floating window's `resize` event never fires,
+  and its size never updates, so the app only gets the size from the
+  pop-out. That size is in page units, 1.176× smaller than the window on
+  screen in Dia.
+- **The button's window doesn't last in Dia.** A window opened by the
+  button or ⌥⇧P can close within seconds, or be replaced when the tab is
+  hidden. Dia's own window, opened when the tab is hidden, is the one that
+  lasts. See the hand test results.
+- **User activation, in the automated test.** The test presses the toolbar
+  button through the DevTools protocol, and headless Chromium also allowed
+  picture-in-picture without any click. So the test can't show that a real
+  click's activation reaches the page. On the real player in Dia, the button
+  and ⌥⇧P both worked.
 - **Already in picture-in-picture when the extension loads.** The extension
   can't learn the window's size after the fact, so it stays quiet until the
   next time the video enters picture-in-picture.

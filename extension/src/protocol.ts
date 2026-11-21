@@ -2,6 +2,8 @@
 // that leaves the extension is built here, field by field, so nothing about
 // the page can ride along.
 
+import { PROBE_WHATS, type ProbeWhat } from './messages.ts';
+
 export const PROTOCOL_VERSION = 1;
 export const PING_INTERVAL_MS = 20_000;
 
@@ -79,4 +81,76 @@ export function parseAppFrame(data: unknown): AppFrame | null {
     };
   }
   return null;
+}
+
+// ------------------------------------------------------------ debug builds
+//
+// Not part of protocol v1. Only a build made with UNDERTITLE_DEBUG=1 creates
+// these frames, and only a relay built that way lets them through, so a
+// release never sends one. They carry the extension's own view of
+// picture-in-picture for hand tests, built from fixed values and counts:
+// nothing about the page (no URLs, titles, ids or text).
+
+export type DebugEvent = 'enter' | 'leave' | 'attach' | 'tick' | 'resize' | 'size-drift' | 'page';
+export type DebugCause = 'leave-event' | 'video-swapped' | 'no-player' | 'pagehide' | 'stopped';
+/** Which element the browser has in picture-in-picture, against the one we follow. */
+export type DebugPip = 'none' | 'ours' | 'other';
+
+export type DebugFrame = {
+  type: 'debug';
+  event: DebugEvent;
+  cause: DebugCause | null;
+  pip: DebugPip;
+  videos: number;
+  hidden: boolean;
+  width: number;
+  height: number;
+  /** For `page` events: what the page-world probe saw, ms since the tab was hidden, and whether it was inside the page's visibilitychange handlers. */
+  what: ProbeWhat | null;
+  ms: number | null;
+  during: boolean;
+};
+
+const DEBUG_EVENTS: readonly string[] = ['enter', 'leave', 'attach', 'tick', 'resize', 'size-drift', 'page'];
+const DEBUG_CAUSES: readonly string[] = ['leave-event', 'video-swapped', 'no-player', 'pagehide', 'stopped'];
+const DEBUG_PIPS: readonly string[] = ['none', 'ours', 'other'];
+const count = (value: unknown): number =>
+  typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.round(value) : 0;
+
+type DebugFields = Omit<DebugFrame, 'type' | 'what' | 'ms' | 'during'> & Partial<Pick<DebugFrame, 'what' | 'ms' | 'during'>>;
+
+export function debugFrame(fields: DebugFields): DebugFrame {
+  return {
+    type: 'debug',
+    event: fields.event,
+    cause: fields.cause,
+    pip: fields.pip,
+    videos: count(fields.videos),
+    hidden: fields.hidden,
+    width: count(fields.width),
+    height: count(fields.height),
+    what: fields.what ?? null,
+    ms: fields.ms == null ? null : count(fields.ms),
+    during: fields.during === true,
+  };
+}
+
+/** Rebuilds a debug frame from a content script, or null if it isn't one. */
+export function sanitizeDebugFrame(value: unknown): DebugFrame | null {
+  if (!isRecord(value) || value.type !== 'debug') return null;
+  if (typeof value.event !== 'string' || !DEBUG_EVENTS.includes(value.event)) return null;
+  if (typeof value.pip !== 'string' || !DEBUG_PIPS.includes(value.pip)) return null;
+  const cause = typeof value.cause === 'string' && DEBUG_CAUSES.includes(value.cause) ? (value.cause as DebugCause) : null;
+  return debugFrame({
+    event: value.event as DebugEvent,
+    cause,
+    pip: value.pip as DebugPip,
+    videos: count(value.videos),
+    hidden: value.hidden === true,
+    width: count(value.width),
+    height: count(value.height),
+    what: typeof value.what === 'string' && (PROBE_WHATS as readonly string[]).includes(value.what) ? (value.what as ProbeWhat) : null,
+    ms: typeof value.ms === 'number' ? value.ms : null,
+    during: value.during === true,
+  });
 }

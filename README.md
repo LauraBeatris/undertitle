@@ -63,9 +63,11 @@ Each folder stands on its own, with its own build.
 
 ### status
 
-The app and the extension are both built and tested, but only against fakes: the extension against a fake player page and a fake app, the app against a fake extension and a test picture-in-picture window. The two haven't run together on the real player yet.
+The app and the extension are both built and tested against fakes: the extension against a fake player page and a fake app, the app against a fake extension and a test picture-in-picture window. The two haven't run together on the real player yet.
 
-The next step is the extension's hand test on the real player in Dia (see [`extension/README.md`](extension/README.md)). The part that matters most is the six-minute stretch with the player's tab hidden, to learn whether the words keep arriving when no one is looking.
+The extension has also passed its hand test on the real player in Dia, against a stand-in for the app. With the player's tab hidden, the words kept arriving for 7 minutes, in step with the picture, with no throttling after the five-minute mark. Dia pops the video out by itself when you leave its tab, and that window lasts. The window opened by the button doesn't hold as well. Resizes never reach the extension. Details are in [`extension/README.md`](extension/README.md).
+
+The next step is to run the real app and the extension together on the real player.
 
 Not built yet: onboarding, a settings window, launch at login, the App Store purchase and listing. Only the launch service has a subtitle reader, and Chrome, Arc, Brave and Edge are untested.
 

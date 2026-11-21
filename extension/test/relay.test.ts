@@ -239,3 +239,34 @@ test('closes the socket and stops retrying when the last player tab goes', (t) =
   t.mock.timers.tick(60_000);
   assert.equal(sockets.length, 2, 'the pending retry was cancelled');
 });
+
+const DEBUG = { type: 'debug', event: 'leave', cause: 'leave-event', pip: 'none', videos: 1, hidden: true, width: 0, height: 0, what: null, ms: null, during: false };
+
+test('debug frames are dropped unless the relay is built for debugging', () => {
+  relay.addTab(1);
+  last().accept();
+  relay.tabFrame(1, DEBUG);
+  assert.deepEqual(last().sent, [HELLO]);
+});
+
+test('a debug relay sends debug frames from any known tab, whatever its picture-in-picture state', () => {
+  relay.removeTab(1);
+  const sent: FakeSocket[] = [];
+  const debugRelay = new Relay({
+    url: 'ws://127.0.0.1:38917',
+    extensionVersion: '0.1.0',
+    createSocket: () => {
+      const socket = new FakeSocket();
+      sent.push(socket);
+      return socket;
+    },
+    debug: true,
+  });
+  debugRelay.addTab(1);
+  sent[0]!.accept();
+  debugRelay.tabFrame(1, { ...DEBUG, url: 'https://example.com' });
+  debugRelay.tabFrame(9, DEBUG);
+  debugRelay.tabFrame(1, PIP);
+  assert.deepEqual(sent[0]!.sent, [HELLO, DEBUG, PIP]);
+  debugRelay.removeTab(1);
+});

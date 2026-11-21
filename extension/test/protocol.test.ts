@@ -1,7 +1,17 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { reconnectDelay } from '../src/backoff.ts';
-import { hello, line, parseAppFrame, ping, pipOff, pipOn, sanitizeTabFrame } from '../src/protocol.ts';
+import {
+  debugFrame,
+  hello,
+  line,
+  parseAppFrame,
+  ping,
+  pipOff,
+  pipOn,
+  sanitizeDebugFrame,
+  sanitizeTabFrame,
+} from '../src/protocol.ts';
 
 test('frames serialise exactly as the protocol writes them', () => {
   assert.equal(JSON.stringify(hello('0.1.0')), '{"type":"hello","protocol":1,"extension":"0.1.0"}');
@@ -57,4 +67,18 @@ test('app frames: welcome and pong are read, the rest is ignored', () => {
 
 test('reconnect delay doubles from half a second and caps at five', () => {
   assert.deepEqual([0, 1, 2, 3, 4, 5, 50].map(reconnectDelay), [500, 1000, 2000, 4000, 5000, 5000, 5000]);
+});
+
+test('debug frames: fixed values and counts only, never a protocol frame', () => {
+  const frame = debugFrame({ event: 'leave', cause: 'video-swapped', pip: 'other', videos: 2, hidden: true, width: 382.4, height: 215 });
+  assert.deepEqual(
+    sanitizeDebugFrame({ ...frame, url: 'https://example.com/watch/1', title: 'x', text: 'a line' }),
+    { type: 'debug', event: 'leave', cause: 'video-swapped', pip: 'other', videos: 2, hidden: true, width: 382, height: 215, what: null, ms: null, during: false },
+  );
+  assert.equal(sanitizeDebugFrame({ ...frame, cause: 'https://example.com' })?.cause, null, 'unknown cause dropped');
+  assert.equal(sanitizeDebugFrame({ ...frame, event: 'https://example.com' }), null);
+  assert.equal(sanitizeDebugFrame({ ...frame, pip: 'yes' }), null);
+  assert.equal(sanitizeDebugFrame({ ...frame, videos: 'two' })?.videos, 0);
+  assert.equal(sanitizeDebugFrame(pipOff()), null);
+  assert.equal(sanitizeTabFrame(frame), null, 'the protocol never accepts a debug frame');
 });

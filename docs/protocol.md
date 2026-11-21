@@ -16,4 +16,5 @@
   - On connect or reconnect while PiP is active, the extension sends `hello`, then `pip`, then the current `line`.
   - The app hides the strip on `pip` false, on socket close, or after 45 s without any frame.
   - Both sides ignore unknown types and unknown fields.
+  - `debug` frames are not part of the protocol. Only a debug build of the extension sends them, for hand tests against `npm run listen`. See "Debug builds" in `extension/README.md`.
   - The latest `pip` active true wins if two tabs compete.

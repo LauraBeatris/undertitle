@@ -11,12 +11,23 @@
 // This script holds the truth about its tab. When the service worker is
 // restarted, the port drops, and the state is sent again on reconnect.
 
-import { PORT_NAME, TOGGLE_HOOK, type ToggleResult } from './messages.ts';
-import { line, pipOff, pipOn, type TabFrame } from './protocol.ts';
+import { PORT_NAME, PROBE_EVENT, PROBE_WHATS, TOGGLE_HOOK, type ProbeNote, type ToggleResult } from './messages.ts';
+import {
+  debugFrame,
+  line,
+  pipOff,
+  pipOn,
+  type DebugCause,
+  type DebugEvent,
+  type DebugFrame,
+  type TabFrame,
+} from './protocol.ts';
 import type { SubtitleReader } from './readers/reader.ts';
 
 const DISABLE_ATTRIBUTE = 'disablepictureinpicture';
 const PIP_ACTION = 'enterpictureinpicture' as MediaSessionAction;
+/** Debug builds: how often to report while in picture-in-picture. */
+const DEBUG_TICK_MS = 15_000;
 
 export function runPlayerContent(reader: SubtitleReader): void {
   let stopped = false;
@@ -28,10 +39,12 @@ export function runPlayerContent(reader: SubtitleReader): void {
   let pipWindow: PictureInPictureWindow | null = null;
   let lineRoot: HTMLElement | null = null;
   let lastLine: string | null = null;
+  let debugTimer: ReturnType<typeof setInterval> | null = null;
+  let debugSize = '';
 
   // ------------------------------------------------------------------ port
 
-  function send(frame: TabFrame): void {
+  function send(frame: TabFrame | DebugFrame): void {
     try {
       port?.postMessage(frame);
     } catch {
@@ -45,32 +58,59 @@ export function runPlayerContent(reader: SubtitleReader): void {
     send(line(lastLine ?? '', video.currentTime));
   }
 
+  /**
+   * After the extension is updated, reloaded or removed, this copy of the
+   * script is cut off: `chrome.runtime.id` goes away and every extension call
+   * throws. An update puts a fresh copy in the tab (see background.ts).
+   */
+  const orphaned = (): boolean => {
+    try {
+      return !chrome.runtime?.id;
+    } catch {
+      return true;
+    }
+  };
+
   function openPort(): void {
     reconnectTimer = null;
     if (port || !video || stopped) return;
+    if (orphaned()) {
+      stop(true);
+      return;
+    }
     try {
-      port = chrome.runtime.connect({ name: PORT_NAME });
+      const opened = chrome.runtime.connect({ name: PORT_NAME });
+      opened.onDisconnect.addListener(() => {
+        port = null;
+        if (!video || stopped) return;
+        if (orphaned()) {
+          stop(true);
+          return;
+        }
+        // The service worker was stopped. Reconnecting starts it again; pause
+        // first if the last port died young, so a broken worker can't spin.
+        const delay = Date.now() - portOpenedAt < 1000 ? 1000 : 0;
+        reconnectTimer = setTimeout(openPort, delay);
+      });
+      port = opened;
     } catch {
-      // The extension was reloaded or removed; this script is orphaned.
-      stop();
+      // Cut off between the check and the call.
+      port = null;
+      stop(true);
       return;
     }
     portOpenedAt = Date.now();
-    port.onDisconnect.addListener(() => {
-      port = null;
-      if (!video || stopped) return;
-      // The service worker was stopped. Reconnecting starts it again; pause
-      // first if the last port died young, so a broken worker can't spin.
-      const delay = Date.now() - portOpenedAt < 1000 ? 1000 : 0;
-      reconnectTimer = setTimeout(openPort, delay);
-    });
     sendState();
   }
 
   function closePort(): void {
     if (reconnectTimer !== null) clearTimeout(reconnectTimer);
     reconnectTimer = null;
-    port?.disconnect();
+    try {
+      port?.disconnect();
+    } catch {
+      // Already cut off.
+    }
     port = null;
   }
 
@@ -101,6 +141,62 @@ export function runPlayerContent(reader: SubtitleReader): void {
     lastLine = null;
   }
 
+  // ------------------------------------------------------- debug builds
+
+  /** What the browser and the page look like right now. Debug builds only. */
+  function debug(event: DebugEvent, cause: DebugCause | null = null, note?: ProbeNote): void {
+    if (!__DEBUG__) return;
+    const inPip = document.pictureInPictureElement;
+    send(
+      debugFrame({
+        event,
+        cause,
+        pip: !inPip ? 'none' : inPip === video ? 'ours' : 'other',
+        videos: document.getElementsByTagName('video').length,
+        hidden: document.visibilityState === 'hidden',
+        width: pipWindow?.width ?? 0,
+        height: pipWindow?.height ?? 0,
+        ...note,
+      }),
+    );
+  }
+
+  /** Notes from the page-world probe (debug builds only), passed on as `page` events. */
+  function onProbe(event: Event): void {
+    const detail = (event as CustomEvent<unknown>).detail;
+    if (typeof detail !== 'string') return;
+    let note: Partial<ProbeNote>;
+    try {
+      note = JSON.parse(detail);
+    } catch {
+      return;
+    }
+    if (!(PROBE_WHATS as readonly unknown[]).includes(note.what)) return;
+    debug('page', null, {
+      what: note.what as ProbeNote['what'],
+      ms: typeof note.ms === 'number' ? note.ms : null,
+      during: note.during === true,
+    });
+  }
+
+  /** While in picture-in-picture: a tick, and whether the size moved without a resize event. */
+  function startDebugTicks(): void {
+    if (!__DEBUG__) return;
+    stopDebugTicks();
+    debugSize = pipWindow ? `${pipWindow.width}x${pipWindow.height}` : '';
+    debugTimer = setInterval(() => {
+      if (!pipWindow) return;
+      const size = `${pipWindow.width}x${pipWindow.height}`;
+      debug(size === debugSize ? 'tick' : 'size-drift');
+      debugSize = size;
+    }, DEBUG_TICK_MS);
+  }
+
+  function stopDebugTicks(): void {
+    if (debugTimer !== null) clearInterval(debugTimer);
+    debugTimer = null;
+  }
+
   // ------------------------------------------------- picture-in-picture
 
   function allowPictureInPicture(target: HTMLVideoElement): void {
@@ -111,7 +207,10 @@ export function runPlayerContent(reader: SubtitleReader): void {
   const disableObserver = new MutationObserver(() => video && allowPictureInPicture(video));
 
   function onResize(): void {
-    if (pipWindow) send(pipOn(pipWindow.width, pipWindow.height));
+    if (!pipWindow) return;
+    send(pipOn(pipWindow.width, pipWindow.height));
+    debug('resize');
+    debugSize = `${pipWindow.width}x${pipWindow.height}`;
   }
 
   function onEnter(event: Event): void {
@@ -121,18 +220,24 @@ export function runPlayerContent(reader: SubtitleReader): void {
     pipWindow = entered;
     pipWindow.addEventListener('resize', onResize);
     send(pipOn(pipWindow.width, pipWindow.height));
+    debug('enter');
+    startDebugTicks();
     lastLine = null;
     lineRoot = null;
     watchLineRoot();
   }
 
-  function onLeave(): void {
+  function onLeave(cause: DebugCause): void {
     if (!pipWindow) return;
+    debug('leave', cause);
+    stopDebugTicks();
     pipWindow.removeEventListener('resize', onResize);
     pipWindow = null;
     unwatchLineRoot();
     send(pipOff());
   }
+
+  const onLeaveEvent = (): void => onLeave('leave-event');
 
   async function toggle(): Promise<ToggleResult> {
     sync();
@@ -153,6 +258,7 @@ export function runPlayerContent(reader: SubtitleReader): void {
   // Lets the browser's automatic picture-in-picture (on tab switch) use this
   // video, in browsers that support the action. See the README.
   function setAutoPip(target: HTMLVideoElement | null): void {
+    if (!__AUTO_PIP__) return;
     try {
       navigator.mediaSession.setActionHandler(
         PIP_ACTION,
@@ -174,18 +280,20 @@ export function runPlayerContent(reader: SubtitleReader): void {
     allowPictureInPicture(target);
     disableObserver.observe(target, { attributes: true, attributeFilter: [DISABLE_ATTRIBUTE] });
     target.addEventListener('enterpictureinpicture', onEnter);
-    target.addEventListener('leavepictureinpicture', onLeave);
+    target.addEventListener('leavepictureinpicture', onLeaveEvent);
     setAutoPip(target);
     openPort();
+    debug('attach');
   }
 
-  function detach(): void {
+  /** `keepSession`: leave the page's media session alone; a fresh copy of this script may own it now. */
+  function detach(cause: DebugCause, keepSession = false): void {
     if (!video) return;
-    onLeave();
+    onLeave(cause);
     disableObserver.disconnect();
     video.removeEventListener('enterpictureinpicture', onEnter);
-    video.removeEventListener('leavepictureinpicture', onLeave);
-    setAutoPip(null);
+    video.removeEventListener('leavepictureinpicture', onLeaveEvent);
+    if (!keepSession) setAutoPip(null);
     video = null;
     closePort();
   }
@@ -194,7 +302,7 @@ export function runPlayerContent(reader: SubtitleReader): void {
     if (stopped) return;
     const found = reader.isPlayerPage(location) ? reader.findVideo(document) : null;
     if (found !== video) {
-      detach();
+      detach(found ? 'video-swapped' : 'no-player');
       if (found) attach(found);
     }
     if (pipWindow) watchLineRoot();
@@ -202,14 +310,16 @@ export function runPlayerContent(reader: SubtitleReader): void {
 
   const pageObserver = new MutationObserver(sync);
 
-  function stop(): void {
+  /** For good: the extension is gone, or a fresh copy of this script has taken over (`orphan`). */
+  function stop(orphan = false): void {
     stopped = true;
     pageObserver.disconnect();
-    detach();
+    detach('stopped', orphan);
   }
 
+  if (__DEBUG__) document.addEventListener(PROBE_EVENT, onProbe);
   pageObserver.observe(document.documentElement, { childList: true, subtree: true });
-  window.addEventListener('pagehide', detach);
+  window.addEventListener('pagehide', () => detach('pagehide'));
   window.addEventListener('pageshow', sync);
   (globalThis as Record<string, unknown>)[TOGGLE_HOOK] = toggle;
   sync();

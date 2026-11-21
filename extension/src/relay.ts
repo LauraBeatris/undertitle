@@ -14,6 +14,7 @@ import {
   parseAppFrame,
   ping,
   pipOff,
+  sanitizeDebugFrame,
   sanitizeTabFrame,
   type LineFrame,
   type PipOnFrame,
@@ -44,6 +45,8 @@ export interface RelayOptions {
   extensionVersion: string;
   createSocket(url: string): SocketLike;
   onState?(state: RelayState): void;
+  /** Let `debug` frames through. Only debug builds set this. */
+  debug?: boolean;
 }
 
 interface TabState {
@@ -92,6 +95,13 @@ export class Relay {
   /** A frame from a player tab's content script. */
   tabFrame(id: number, raw: unknown): void {
     const tab = this.tabs.get(id);
+    if (this.options.debug) {
+      const debug = sanitizeDebugFrame(raw);
+      if (debug) {
+        if (tab) this.send(debug);
+        return;
+      }
+    }
     const frame = sanitizeTabFrame(raw);
     if (!tab || !frame) return;
 

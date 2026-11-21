@@ -203,6 +203,39 @@ try {
   assert.equal(app.connections.length, 3);
   console.log('✔ the connection closes once no player tab is left, and stays closed');
 
+  // An update (here, a reload) while a player tab is open: the copy of the
+  // content script already in the tab loses the extension. The new service
+  // worker must put a fresh copy in, and the old one must go quietly.
+  const errors = [];
+  const pageCdp = await browser.newCDPSession(page);
+  pageCdp.on('Runtime.exceptionThrown', ({ exceptionDetails }) =>
+    errors.push(exceptionDetails.exception?.description ?? exceptionDetails.text),
+  );
+  await pageCdp.send('Runtime.enable');
+  await page.goto(`${base}/watch/1`);
+  await expectFrames(3, [HELLO], 'the player tab connects again');
+  await clickToolbarButton();
+  await until(inPip, 'picture-in-picture');
+  await player('fakePlayer.show(["Before the update."])');
+  await expectFrames(3, [HELLO, PIP, line(''), line('Before the update.')], 'in picture-in-picture before the update');
+
+  await (await worker()).evaluate(() => chrome.runtime.reload());
+  await until(() => !app.connections[3].open, 'the old connection to drop with the old service worker');
+  await expectFrames(4, [HELLO], 'after an update, the open player tab reconnects without a reload');
+  await sleep(1500); // the old copy's reconnect attempt happens in here
+  assert.deepEqual(errors, [], 'no uncaught errors from the old copy');
+  console.log('✔ the old copy of the content script goes quietly');
+
+  // The new copy can't learn the size of a window that was open before it
+  // arrived (see Known gaps), so it speaks from the next picture-in-picture on.
+  await clickToolbarButton();
+  await until(async () => !(await inPip()), 'picture-in-picture to end');
+  await clickToolbarButton();
+  await until(inPip, 'picture-in-picture');
+  await expectFrames(4, [HELLO, PIP, line('Before the update.')], 'the new copy reports the next picture-in-picture');
+  await player('fakePlayer.show(["After the update."])');
+  await expectFrames(4, [HELLO, PIP, line('Before the update.'), line('After the update.')], 'lines flow after the update');
+
   assert.deepEqual(app.rejected, [], 'every connection carried a chrome-extension:// origin');
   for (const connection of app.connections) {
     const times = connection.frames.filter((frame) => frame.type === 'line').map((frame) => frame.t);

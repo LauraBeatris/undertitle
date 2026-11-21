@@ -14,6 +14,7 @@ const relay = new Relay({
   extensionVersion: __EXTENSION_VERSION__,
   createSocket: (url) => new WebSocket(url),
   onState: render,
+  debug: __DEBUG__,
 });
 
 let nextPortId = 1;
@@ -25,6 +26,34 @@ chrome.runtime.onConnect.addListener((port) => {
   port.onMessage.addListener((message) => relay.tabFrame(id, message));
   port.onDisconnect.addListener(() => relay.removeTab(id));
 });
+
+// After an install or an update, player tabs that were already open have no
+// working content script: the browser only adds it to pages loaded from now
+// on, and a copy left from before an update is cut off from the extension. Put
+// a fresh copy in each open player tab, so it works without a reload.
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'install' || reason === 'update') void injectIntoOpenTabs();
+});
+
+async function injectIntoOpenTabs(): Promise<void> {
+  type Script = { matches?: string[]; js?: string[]; world?: string };
+  for (const script of (chrome.runtime.getManifest().content_scripts ?? []) as Script[]) {
+    if (!script.matches?.length || !script.js?.length) continue;
+    const tabs = await chrome.tabs.query({ url: script.matches }).catch(() => []);
+    for (const tab of tabs) {
+      if (tab.id === undefined || tab.discarded) continue;
+      chrome.scripting
+        .executeScript({
+          target: { tabId: tab.id },
+          files: script.js,
+          world: script.world === 'MAIN' ? 'MAIN' : 'ISOLATED',
+        })
+        .catch(() => {
+          // The tab closed or navigated meanwhile; its next page gets the script anyway.
+        });
+    }
+  }
+}
 
 // The toolbar button and the keyboard command (which triggers the button)
 // both land here, carrying the user activation picture-in-picture needs.
