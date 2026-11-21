@@ -21,3 +21,13 @@ export const SITE = {
   /** A Resend inbox, and the address the waitlist emails come from, so replies land in the same place. */
   email: "hello@undertitle.app",
 } as const;
+
+/**
+ * Where the browser extension is listed. The Mac app's setup window opens undertitle.app/extension,
+ * so the listing can move without shipping a new app.
+ *
+ * Empty while the extension isn't in a store: /extension is a page that says so and points to the waitlist.
+ * Paste the store URL here and /extension becomes a temporary (307) redirect to it, set up in next.config.ts,
+ * and drops out of the sitemap. Temporary, so browsers don't cache it if the listing changes later.
+ */
+export const EXTENSION_STORE_URL: string = "";

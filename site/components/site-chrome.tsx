@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { UndertitleIcon } from "@/components/icons";
-import { MANIFESTO, PIP_GUIDE } from "@/lib/routes";
+import { EXTENSION, MANIFESTO, PIP_GUIDE } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 
 /* Shared by every page. Section links point at the home page, so they work from the manifesto and guides too. */
@@ -56,6 +56,7 @@ export function SiteFooter() {
             <b>Read</b>
             <Link href={MANIFESTO}>Manifesto</Link>
             <Link href={PIP_GUIDE}>Subtitles in picture-in-picture</Link>
+            <Link href={EXTENSION}>Browser extension</Link>
           </div>
           <div>
             <b>Status</b>
