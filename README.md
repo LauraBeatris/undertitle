@@ -55,7 +55,7 @@ $1.99 once, on the Mac App Store. No account, no subscription.
 | [`app/`](app) | The Mac app. Swift, generated with XcodeGen. Its README covers building, the tests, and trying it without the extension. |
 | [`extension/`](extension) | The browser extension. TypeScript, Manifest V3. Its README covers building, loading it unpacked, and the hand test on the real player. |
 | [`docs/protocol.md`](docs/protocol.md) | The contract between the two: every frame that crosses the local connection. |
-| [`site/`](site) | The landing page at [undertitle.app](https://undertitle.app), with the waitlist, the manifesto and the guide. Next.js. |
+| [`site/`](site) | The landing page at [undertitle.app](https://undertitle.app), with the waitlist and the guide. Next.js. |
 
 Each folder stands on its own, with its own build.
 

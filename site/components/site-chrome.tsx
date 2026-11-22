@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { UndertitleIcon } from "@/components/icons";
-import { EXTENSION, MANIFESTO, PIP_GUIDE } from "@/lib/routes";
+import { EXTENSION, PIP_GUIDE } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 
-/* Shared by every page. Section links point at the home page, so they work from the manifesto and guides too. */
+/* Shared by every page. Section links point at the home page, so they work from the guides too. */
 
 export function MenuBar() {
   return (
@@ -21,9 +21,6 @@ export function MenuBar() {
         Private
       </Link>
       <Link href="/#price">Price</Link>
-      <Link className="opt" href={MANIFESTO}>
-        Manifesto
-      </Link>
       <span className="spacer" />
       <Link className="ext opt" href="/#end">
         Join the waitlist
@@ -54,7 +51,6 @@ export function SiteFooter() {
           </div>
           <div>
             <b>Read</b>
-            <Link href={MANIFESTO}>Manifesto</Link>
             <Link href={PIP_GUIDE}>Subtitles in picture-in-picture</Link>
             <Link href={EXTENSION}>Browser extension</Link>
           </div>

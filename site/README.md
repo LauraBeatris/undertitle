@@ -12,11 +12,10 @@ Copy `.env.example` to `.env.local` to make the waitlist save addresses. Without
 ### routes
 
 - `/`: the landing page, in `app/(site)/page.tsx`.
-- `/manifesto`: why Undertitle exists.
 - `/guides/subtitles-in-picture-in-picture`: the guide for people searching for the problem.
 - `/waitlist`: a focused page for shared links, with one picture, one line and the form. It sits outside the `(site)` group on purpose, so it has no menu bar or footer.
 
-Home, the manifesto and the guides share `app/(site)/layout.tsx`: the menu bar, the footer and the call-to-action strip.
+Home and the guides share `app/(site)/layout.tsx`: the menu bar, the footer and the call-to-action strip.
 
 ### where things live
 

@@ -7,10 +7,13 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
 
-  /** /extension stands in for the store listing until there is one; see EXTENSION_STORE_URL. */
   async redirects() {
-    if (!EXTENSION_STORE_URL) return [];
-    return [{ source: EXTENSION, destination: EXTENSION_STORE_URL, permanent: false }];
+    return [
+      // The manifesto was retired; old links land on the home page instead of a 404.
+      { source: "/manifesto", destination: "/", permanent: true },
+      // /extension stands in for the store listing until there is one; see EXTENSION_STORE_URL.
+      ...(EXTENSION_STORE_URL ? [{ source: EXTENSION, destination: EXTENSION_STORE_URL, permanent: false }] : []),
+    ];
   },
 };
 

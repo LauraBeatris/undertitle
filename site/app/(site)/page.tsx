@@ -1,26 +1,11 @@
-import Link from "next/link";
 import { Details } from "@/components/details";
 import { FaqItem } from "@/components/faq-item";
 import { HeroStage } from "@/components/hero-stage";
 import { HowItWorks } from "@/components/how-it-works";
-import {
-  ArrowRightIcon,
-  BackToTabIcon,
-  CloseIcon,
-  CursorIcon,
-  GlobeIcon,
-  LockIcon,
-  QuestionIcon,
-  StepsIcon,
-  SubtitlesOffIcon,
-  SwitchOffIcon,
-  TagIcon,
-  TextSizeIcon,
-} from "@/components/icons";
+import { LockIcon, QuestionIcon, StepsIcon, TagIcon, TextSizeIcon } from "@/components/icons";
 import { SectionTile } from "@/components/site-chrome";
 import { TravelLog } from "@/components/travel-log";
 import { WaitlistForm } from "@/components/waitlist-form";
-import { MANIFESTO } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 
 const FAQ = [
@@ -37,35 +22,9 @@ const FAQ = [
     a: "Supported services will be listed here at launch. Each one gets its own small subtitle reader, so the list can grow without changing the app.",
   },
   {
-    q: "Which browsers?",
-    a: "Chrome, Dia, Arc, Brave and Edge, through one extension. Safari draws its picture-in-picture window differently and may come later.",
-  },
-  {
-    q: "Will the strip cover the video's controls?",
-    a: "No. It fades out while your cursor is over the window, and clicks always pass straight through to the browser.",
-  },
-  {
-    q: "What language are the subtitles in?",
-    a: "Whatever the player is showing. Undertitle mirrors the line on the page; it never translates or adds its own.",
-  },
-  {
     q: "Why macOS 26?",
     a: "The strip uses Apple's Liquid Glass material, which arrived in macOS 26. There is no fallback look.",
   },
-  {
-    q: "Is Undertitle made by a streaming service?",
-    a: "No. It's an independent app and isn't affiliated with or endorsed by any streaming service.",
-  },
-];
-
-/* Every moment the strip gets out of the way. Each one is described elsewhere on the page; this row lets you scan them. */
-const STEPS_ASIDE = [
-  { icon: <CursorIcon />, label: "Your cursor is over the window" },
-  { icon: <BackToTabIcon />, label: "The video goes back to its tab" },
-  { icon: <CloseIcon />, label: "Picture-in-picture closes" },
-  { icon: <SubtitlesOffIcon />, label: "The player's subtitles are off" },
-  { icon: <GlobeIcon />, label: "The site isn't supported" },
-  { icon: <SwitchOffIcon />, label: "You switch it off in the menu bar" },
 ];
 
 /* Kept in one place so the hero and the price card never disagree. */
@@ -120,11 +79,6 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c") }}
       />
       <header className="hero wrap">
-        <Link className="pill glass" href={MANIFESTO}>
-          <span className="pill-tag">Early exploration</span>
-          <span>Read why it exists</span>
-          <ArrowRightIcon />
-        </Link>
         <p className="voice">Subtitles that stay with the picture.</p>
         <HeroStage
           title={
@@ -161,21 +115,6 @@ export default function Home() {
           <p className="voice">One job, done in one typeface, from the menu bar.</p>
         </div>
         <Details />
-        <div className="aside-row">
-          <h3 className="aside-cap" id="aside-h">
-            Steps aside when
-          </h3>
-          <ul className="aside-chips" aria-labelledby="aside-h">
-            {STEPS_ASIDE.map(({ icon, label }) => (
-              <li key={label}>
-                <span className="ic" aria-hidden="true">
-                  {icon}
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       <section className="block" id="private" aria-labelledby="private-h">
@@ -190,12 +129,8 @@ export default function Home() {
         <div className="wrap">
           <TravelLog />
         </div>
-        <div className="wrap private-copy">
-          <p>
-            Subtitle lines travel from the extension to the app over a local connection. There is no account to make
-            and no server in between.
-          </p>
-          <p>
+        <div className="wrap">
+          <p className="private-copy">
             Undertitle only reads the subtitle line while a video from a supported site is in picture-in-picture.
             Everywhere else, it does nothing.
           </p>
@@ -225,15 +160,7 @@ export default function Home() {
               <span>Mac App Store</span>
             </li>
             <li>
-              <span>Payment</span>
-              <span>Once, when you download</span>
-            </li>
-            <li>
-              <span>Subscription</span>
-              <span>None</span>
-            </li>
-            <li>
-              <span>In-app purchases</span>
+              <span>Subscription or in-app purchases</span>
               <span>None</span>
             </li>
             <li>
@@ -263,16 +190,8 @@ export default function Home() {
       </section>
 
       <section className="end wrap" id="end" aria-labelledby="end-h">
-        <p className="voice" style={{ fontSize: "clamp(19px, 2.2vw, 24px)", color: "var(--muted)" }}>
-          the words stay, even after the tab is gone.
-        </p>
         <h2 id="end-h">Keep the words with the picture.</h2>
         <WaitlistForm />
-        <div className="actions">
-          <Link className="btn ghost" href={MANIFESTO}>
-            Read the manifesto
-          </Link>
-        </div>
       </section>
     </main>
   );
