@@ -71,7 +71,9 @@ The two have now run together on the real player in Dia, and every step passed. 
 
 The app now walks people through setting it up: a window that ticks off adding the extension and floating a first video as it sees them happen, with an "Open at login" switch. Its "Add the extension" button opens undertitle.app/extension, which points to the waitlist until the extension has a store listing.
 
-Not built yet: the extension's store listing, a settings window, the App Store purchase and listing. Only the launch service has a subtitle reader, and Chrome, Arc, Brave and Edge are untested.
+It also has a settings window: the text size, seen on the real strip, the extension's status, and opening at login.
+
+Not built yet: the extension's store listing, the App Store purchase and listing. Only the launch service has a subtitle reader, and Chrome, Arc, Brave and Edge are untested.
 
 The landing page is live and collecting a waitlist in Resend. Everyone on it gets one note on launch day.
 

@@ -130,12 +130,16 @@ Undertitle/
     PiPHeuristic.swift  recognising the picture-in-picture window in the window list
     Geometry.swift      window-server coordinates to AppKit's
     StripLayout.swift   the three sizes, the inset, the width cap, the corner radius
+    Setup.swift         the two setup steps, and the pop-out tip for each browser
+    ExtensionStatus.swift  what settings says about the extension
     Tuning.swift        fade timings and the polling policy
   Server/      the WebSocket listener (Network.framework)
   PiP/         reading the window list, and the tracker
-  Strip/       the panel and the glass
+  Strip/       the panel, the glass, and the preview the windows show at their top
   Menu/        the menu bar menu
   Setup/       the setup window
+  Settings/    the settings window, and the size picker it shares with the menu
+  AppWindow.swift       the one kind of window the app opens
   LoginItem.swift       opening at login, through the system's login items
   AppModel.swift        ties the socket, the tracker, the strip and the settings together
 ```
@@ -161,7 +165,7 @@ glass is laid out at its foot. Clear Liquid Glass with a dark veil under white t
 glass re-renders whenever the picture behind it changes brightness, which over video cost
 about 5% of a core, against about 0.5% this way.
 
-**Setting up.** The one window the app has. It opens by itself at launch until the person
+**Setting up.** One of the app's two windows. It opens by itself at launch until the person
 closes it once; after that the menu offers "Finish setting up…" until setup is done, so a
 launch at login never pops it up. Two steps tick themselves: the extension checking in, and
 the first line on the strip (`Core/Setup.swift`). Both are remembered, so the first stays
@@ -169,7 +173,14 @@ ticked while no player tab is open. The pop-out tip follows the default browser:
 switch tabs; elsewhere, the toolbar button or ⌥⇧P. "Add the extension" opens
 `https://undertitle.app/extension`, so the store link can change without a new app.
 
-**Opening at login.** Off until the person turns it on, in the setup window or the menu.
+**Settings.** "Settings…" in the menu, or ⌘, while it's open. The real strip over a stand-in
+picture, at the size picked under it; the extension; opening at login; and a line on privacy,
+the version and the contact address. The on/off switch stays in the menu only, one click away
+while a video floats. The extension reads as connected, "not connected right now" once it has
+been seen (it only checks in while a video page is open), or "not added yet"
+(`Core/ExtensionStatus.swift`). Its button opens the same page as setup's.
+
+**Opening at login.** Off until the person turns it on, in the setup window, settings or the menu.
 `SMAppService.mainApp`; if macOS wants approval, the Login Items settings open.
 
 To see setup again from the start:
@@ -182,4 +193,4 @@ defaults delete app.undertitle.Undertitle setup.lineShown
 
 ## Not built yet
 
-A settings window, the App Store purchase and metadata.
+The App Store purchase and metadata.

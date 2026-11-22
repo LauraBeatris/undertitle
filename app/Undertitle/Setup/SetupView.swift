@@ -16,7 +16,7 @@ struct SetupView: View {
         let setup = model.setup
 
         VStack(alignment: .leading, spacing: 0) {
-            Picture()
+            StripPreview(text: "The words stay, even after the tab is gone.", size: .medium)
 
             VStack(alignment: .leading, spacing: 0) {
                 Text("Welcome to Undertitle")
@@ -99,30 +99,6 @@ struct SetupView: View {
         case .done: StepNote(text: "Your first line is on the strip. You’re set.", isWaiting: false)
         case .later: nil
         }
-    }
-}
-
-/// The strip itself, the real view, over a stand-in for a floating video.
-private struct Picture: View {
-    @State private var content: StripContent = {
-        let content = StripContent()
-        content.text = "The words stay, even after the tab is gone."
-        content.size = .medium
-        content.windowSize = CGSize(width: 440, height: 196)
-        return content
-    }()
-
-    var body: some View {
-        StripView(content: content)
-            .frame(width: 440, height: 196)
-            .background(
-                LinearGradient(
-                    colors: [Color(red: 0.17, green: 0.20, blue: 0.27), Color(red: 0.05, green: 0.06, blue: 0.08)],
-                    startPoint: .top, endPoint: .bottom
-                )
-            )
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("A floating video with a subtitle strip at its foot")
     }
 }
 

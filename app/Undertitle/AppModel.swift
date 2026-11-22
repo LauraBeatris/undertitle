@@ -34,11 +34,13 @@ final class AppModel {
         }
     }
     private(set) var opensAtLogin = LoginItem.isEnabled
+    var extensionStatus: ExtensionStatus { ExtensionStatus(isConnected: isExtensionConnected, setup: setup) }
     /// The browser links open in, which decides the pop-out tip.
     let defaultBrowserID: String? = NSWorkspace.shared.urlForApplication(toOpen: URL(string: "https://undertitle.app")!)
         .flatMap { Bundle(url: $0)?.bundleIdentifier }
 
-    @ObservationIgnored private let setupWindow = SetupWindow()
+    @ObservationIgnored private let setupWindow = AppWindow(title: "Set up Undertitle")
+    @ObservationIgnored private let settingsWindow = AppWindow(title: "Undertitle Settings")
     @ObservationIgnored private var hub = Hub()
     @ObservationIgnored private let server = SubtitleServer()
     @ObservationIgnored private let tracker = PiPTracker()
@@ -82,7 +84,15 @@ final class AppModel {
     // MARK: - Setup
 
     func showSetup() {
-        setupWindow.show(model: self)
+        setupWindow.show {
+            SetupView(model: self) { [weak self] in self?.setupWindow.close() }
+        }
+    }
+
+    // MARK: - Settings
+
+    func showSettings() {
+        settingsWindow.show { SettingsView(model: self) }
     }
 
     func setOpensAtLogin(_ isOn: Bool) {

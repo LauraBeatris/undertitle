@@ -1,24 +1,27 @@
 import AppKit
 import SwiftUI
 
-/// The one window the app has: setting it up. The app stays out of the Dock, so the window
-/// brings the app forward itself.
-final class SetupWindow: NSObject, NSWindowDelegate {
-    /// Called when the person closes the window, by its close button or by Done.
+/// One of the app's windows: setting up, or settings. The app stays out of the Dock, so the
+/// window brings the app forward itself. Each window is made once and kept, so it reopens
+/// where the person left it.
+final class AppWindow: NSObject, NSWindowDelegate {
+    /// Called when the person closes the window, by its close button or by `close()`.
     var onClose: (() -> Void)?
+    private let title: String
     private var window: NSWindow?
 
-    func show(model: AppModel) {
+    init(title: String) {
+        self.title = title
+    }
+
+    func show<Content: View>(@ViewBuilder content: () -> Content) {
         if window == nil {
-            let host = NSHostingController(rootView: SetupView(model: model) { [weak self] in
-                self?.window?.performClose(nil)
-            })
-            let window = NSWindow(contentViewController: host)
+            let window = NSWindow(contentViewController: NSHostingController(rootView: content()))
             window.styleMask = [.titled, .closable, .fullSizeContentView]
             // The picture runs up behind the close button, like a video would.
             window.titlebarAppearsTransparent = true
             window.titleVisibility = .hidden
-            window.title = "Set up Undertitle"
+            window.title = title
             window.standardWindowButton(.miniaturizeButton)?.isHidden = true
             window.standardWindowButton(.zoomButton)?.isHidden = true
             window.isMovableByWindowBackground = true
@@ -29,6 +32,10 @@ final class SetupWindow: NSObject, NSWindowDelegate {
         }
         NSApp.activate()
         window?.makeKeyAndOrderFront(nil)
+    }
+
+    func close() {
+        window?.performClose(nil)
     }
 
     func windowWillClose(_ notification: Notification) {

@@ -16,9 +16,13 @@ struct MenuView: View {
             separator
             general
             separator
-            MenuRow(title: "Quit Undertitle", shortcut: "⌘ Q") { NSApplication.shared.terminate(nil) }
-                .keyboardShortcut("q")
-                .padding(.top, 5)
+            VStack(spacing: 0) {
+                MenuRow(title: "Settings…", shortcut: "⌘ ,") { model.showSettings() }
+                    .keyboardShortcut(",")
+                MenuRow(title: "Quit Undertitle", shortcut: "⌘ Q") { NSApplication.shared.terminate(nil) }
+                    .keyboardShortcut("q")
+            }
+            .padding(.top, 5)
         }
         .padding(5)
         .frame(width: 280)
@@ -71,13 +75,7 @@ struct MenuView: View {
     private var textSize: some View {
         VStack(alignment: .leading, spacing: 6) {
             sectionLabel("Text size")
-            HStack(spacing: 2) {
-                ForEach(TextSize.allCases, id: \.self) { size in
-                    SizeButton(size: size, isSelected: model.textSize == size) { model.textSize = size }
-                }
-            }
-            .padding(2)
-            .background(.primary.opacity(0.07), in: .rect(cornerRadius: 9))
+            TextSizePicker(selection: $model.textSize)
         }
         .padding(.horizontal, 9)
         .padding(.top, 8)
@@ -126,42 +124,6 @@ enum MenuStatus {
     static func video(for model: AppModel) -> String {
         if model.isWindowFound { return "Video floating" }
         return model.isVideoFloating && model.isEnabled ? "Looking for the video" : "No video floating"
-    }
-}
-
-private struct SizeButton: View {
-    let size: TextSize
-    let isSelected: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            Text("Aa")
-                .font(.custom(TextSize.fontName, fixedSize: previewSize))
-                .foregroundStyle(isSelected ? .primary : .secondary)
-                .frame(maxWidth: .infinity)
-                .frame(height: 32)
-                .background {
-                    if isSelected {
-                        RoundedRectangle(cornerRadius: 7)
-                            .fill(.background)
-                            .shadow(color: .black.opacity(0.14), radius: 1, y: 1)
-                    }
-                }
-                .contentShape(.rect)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(size.rawValue.capitalized)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    /// A step smaller than the strip's sizes, so three fit the menu and still read as three.
-    private var previewSize: CGFloat {
-        switch size {
-        case .small: 13
-        case .medium: 16
-        case .large: 20
-        }
     }
 }
 
