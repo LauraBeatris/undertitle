@@ -26,6 +26,16 @@ npm run build
 
 The unpacked extension lands in `dist/`.
 
+For the Chrome Web Store:
+
+```bash
+npm run package
+```
+
+That builds and zips it into `release/undertitle-<version>.zip`, and refuses a
+debug or test build. What goes in each field of the store's dashboard is in
+[`store/listing.md`](store/listing.md).
+
 ## Test
 
 ```bash
@@ -37,8 +47,15 @@ test (`test/e2e/run.mjs`). The end-to-end test loads the built extension into
 a throwaway Chromium profile, against a fake player page and a fake app, and
 checks the exact frames for: entering picture-in-picture, a few lines, a
 clear, leaving, the app restarting mid picture-in-picture, the service worker
-being stopped mid picture-in-picture, and navigating away. It uses free ports
-and its own build, so the real app can stay running.
+being stopped mid picture-in-picture, navigating away, and an update mid
+picture-in-picture. It uses free ports and its own build, so the real app can
+stay running.
+
+It loads the extension through the DevTools protocol, not `--load-extension`.
+Since Chrome 157, an extension loaded from the command line disappears for
+good when it's reloaded, which made the update untestable. The update itself
+is a higher version loaded over the old one from the same folder, the way a
+store update arrives. It passes on Chromium 148, 157 and 159.
 
 It needs a Chromium from Playwright. If none is found:
 
@@ -230,7 +247,7 @@ fresh copy into each open player tab. The old copy notices it's cut off, stops
 without an error, and leaves the page's media session to the new copy. The
 new copy speaks from the next picture-in-picture on, because it can't learn
 the size of a window that was already open (see Known gaps). The end-to-end
-test reloads the extension mid picture-in-picture to check this.
+test updates the extension mid picture-in-picture to check this.
 
 Found in the hand test: before this, an update left open player tabs silent
 until they were reloaded, and the old copy logged "Extension context

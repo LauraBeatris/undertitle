@@ -6,7 +6,7 @@
 // profile. Run with `npm run test:e2e`.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -54,21 +54,29 @@ const site = createServer((request, response) => {
 await new Promise((resolve) => site.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${site.address().port}`;
 
+// The extension is loaded through the DevTools protocol, not --load-extension.
+// Since Chrome 157, an extension loaded from the command line is gone for good
+// after a reload, so the update below couldn't be simulated that way.
+// Playwright passes --disable-extensions unless told not to.
 const browser = await chromium.launchPersistentContext(join(temp, 'profile'), {
   executablePath: findChromium(),
   headless: true,
-  args: [
-    `--disable-extensions-except=${extension}`,
-    `--load-extension=${extension}`,
-    '--autoplay-policy=no-user-gesture-required',
-    '--enable-unsafe-extension-debugging',
-  ],
+  ignoreDefaultArgs: ['--disable-extensions'],
+  args: ['--autoplay-policy=no-user-gesture-required', '--enable-unsafe-extension-debugging'],
 });
+
+/** Loads the unpacked extension, or loads it again over itself (an update). */
+async function loadExtension() {
+  const cdp = await browser.browser().newBrowserCDPSession();
+  const { id } = await cdp.send('Extensions.loadUnpacked', { path: extension });
+  await cdp.detach();
+  return id;
+}
+const extensionId = await loadExtension();
 
 // ----------------------------------------------------------------- helpers
 
 const worker = () => browser.serviceWorkers()[0] ?? browser.waitForEvent('serviceworker');
-const extensionId = new URL((await worker()).url()).host;
 const page = browser.pages()[0] ?? (await browser.newPage());
 const player = (script) => page.evaluate(script);
 const inPip = () => player('!!document.pictureInPictureElement');
@@ -129,7 +137,8 @@ async function expectFrames(index, expected, step) {
   console.log(`✔ ${step}`);
 }
 
-const HELLO = { type: 'hello', protocol: 1, extension: '0.1.0' };
+const VERSION = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8')).version;
+const HELLO = { type: 'hello', protocol: 1, extension: VERSION };
 const PIP = { type: 'pip', active: true, width: 'W', height: 'H' };
 const PIP_OFF = { type: 'pip', active: false };
 const line = (text) => ({ type: 'line', text, t: 'T' });
@@ -203,7 +212,7 @@ try {
   assert.equal(app.connections.length, 3);
   console.log('✔ the connection closes once no player tab is left, and stays closed');
 
-  // An update (here, a reload) while a player tab is open: the copy of the
+  // An update while a player tab is open: the copy of the
   // content script already in the tab loses the extension. The new service
   // worker must put a fresh copy in, and the old one must go quietly.
   const errors = [];
@@ -219,7 +228,13 @@ try {
   await player('fakePlayer.show(["Before the update."])');
   await expectFrames(3, [HELLO, PIP, line(''), line('Before the update.')], 'in picture-in-picture before the update');
 
-  await (await worker()).evaluate(() => chrome.runtime.reload());
+  // The update: a higher version in the same folder, loaded over the old one,
+  // as the store would. The code is the same build, so hello still carries
+  // the version it was built with.
+  const manifestPath = join(extension, 'manifest.json');
+  const built = JSON.parse(readFileSync(manifestPath, 'utf8'));
+  writeFileSync(manifestPath, JSON.stringify({ ...built, version: `${built.version}.1` }, null, 2));
+  assert.equal(await loadExtension(), extensionId, 'the update keeps the extension id');
   await until(() => !app.connections[3].open, 'the old connection to drop with the old service worker');
   await expectFrames(4, [HELLO], 'after an update, the open player tab reconnects without a reload');
   await sleep(1500); // the old copy's reconnect attempt happens in here
