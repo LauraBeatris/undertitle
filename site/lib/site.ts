@@ -30,4 +30,5 @@ export const SITE = {
  * Paste the store URL here and /extension becomes a temporary (307) redirect to it, set up in next.config.ts,
  * and drops out of the sitemap. Temporary, so browsers don't cache it if the listing changes later.
  */
-export const EXTENSION_STORE_URL: string = "";
+export const EXTENSION_STORE_URL: string =
+  "https://chromewebstore.google.com/detail/undertitle/hbjhlndglkflmnnjmkkcdjlfchlnpccb";

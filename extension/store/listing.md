@@ -130,8 +130,12 @@ To check it alone: open a title on the supported video site, turn subtitles on a
 - **Publishing:** goes live as soon as it's approved (no deferred
   publishing), decided 22 November 2026
 
-## After it's live
+## The listing
 
-1. Paste the listing URL into `EXTENSION_STORE_URL` in `site/lib/site.ts`.
-   `/extension` then redirects to it, and the Mac app's setup window follows.
-2. Note the item ID here, for later uploads.
+- Item ID: `hbjhlndglkflmnnjmkkcdjlfchlnpccb`
+- Listing: https://chromewebstore.google.com/detail/undertitle/hbjhlndglkflmnnjmkkcdjlfchlnpccb
+- 0.1.0 was submitted on 22 November 2026 and went live on 23 November 2026.
+- `EXTENSION_STORE_URL` in `site/lib/site.ts` points at the listing, so
+  `/extension` (and the Mac app's setup window) redirects there.
+- For the next upload, bump `version` in `manifest.json` and `package.json`,
+  run `npm run package`, and upload the zip on the item's Package page.
