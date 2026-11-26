@@ -1,3 +1,5 @@
+import { EXTENSION } from "./routes";
+
 /**
  * One source for the facts every search engine, social card and structured-data block repeats.
  * Change the domain here (or set NEXT_PUBLIC_SITE_URL) and the canonical URL, sitemap, robots
@@ -32,3 +34,10 @@ export const SITE = {
  */
 export const EXTENSION_STORE_URL: string =
   "https://chromewebstore.google.com/detail/undertitle/hbjhlndglkflmnnjmkkcdjlfchlnpccb";
+
+/**
+ * Where the site's own links to the extension go. Once it's in a store, straight to the listing: linking /extension
+ * would send crawlers through the redirect on every page, and Search Console flags it as "Page with redirect".
+ * /extension stays for the Mac app's setup window.
+ */
+export const EXTENSION_LINK: string = EXTENSION_STORE_URL || EXTENSION;

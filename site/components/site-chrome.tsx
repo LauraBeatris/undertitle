@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { UndertitleIcon } from "@/components/icons";
-import { EXTENSION, PIP_GUIDE, PRIVACY } from "@/lib/routes";
-import { SITE } from "@/lib/site";
+import { PIP_GUIDE, PRIVACY } from "@/lib/routes";
+import { EXTENSION_LINK, SITE } from "@/lib/site";
 
 /* Shared by every page. Section links point at the home page, so they work from the guides too. */
 
@@ -52,7 +52,7 @@ export function SiteFooter() {
           <div>
             <b>Read</b>
             <Link href={PIP_GUIDE}>Subtitles in picture-in-picture</Link>
-            <Link href={EXTENSION}>Browser extension</Link>
+            <Link href={EXTENSION_LINK}>Browser extension</Link>
             <Link href={PRIVACY}>Privacy policy</Link>
           </div>
           <div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EXTENSION, PRIVACY } from "@/lib/routes";
-import { SITE } from "@/lib/site";
+import { PRIVACY } from "@/lib/routes";
+import { EXTENSION_LINK, SITE } from "@/lib/site";
 
 /**
  * The privacy policy. The browser extension's store listing links here, and its privacy answers in the store's
@@ -45,7 +45,7 @@ export default function Privacy() {
         <section aria-labelledby="extension">
           <h2 id="extension">The browser extension</h2>
           <p>
-            The <Link href={EXTENSION}>extension</Link> runs only on the pages of supported video sites. While a video
+            The <Link href={EXTENSION_LINK}>extension</Link> runs only on the pages of supported video sites. While a video
             from one of them is in picture-in-picture, it reads the subtitle line the player is showing and hands it to
             the Undertitle app over a local connection to your own Mac (<code>127.0.0.1</code>). Along with each line it
             sends the video&apos;s current time, and it says when picture-in-picture starts and ends and how big that
