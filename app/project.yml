@@ -40,6 +40,9 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.undertitle.Undertitle
         PRODUCT_NAME: Undertitle
+        # Undertitle/AppIcon.icon is an Icon Composer document: the strip is one glass
+        # layer over a grey fill, and the system draws the dark, tinted and clear looks.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ENABLE_HARDENED_RUNTIME: YES
         ENABLE_APP_SANDBOX: YES
   UndertitleTests:
