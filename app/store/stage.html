@@ -1,0 +1,177 @@
+<!doctype html>
+<!-- The stage the Mac App Store screenshots are composed on: the site's look (site/app/globals.css),
+     a headline, and the real app's windows captured by capture.sh (capture/raw/). render.mjs opens
+     this at 1440×900, twice the pixels, once per shot: stage.html?shot=hero|follows|setup|menu|private.
+     Open it in a browser to see a shot. -->
+<meta charset="utf-8">
+<title>Undertitle store shot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  @font-face { font-family: "Atkinson Local"; src: url("../Undertitle/Resources/AtkinsonHyperlegibleNext-Medium.ttf"); font-weight: 500; }
+  :root {
+    --bg: #eceef0; --surface: #f8f9fa; --ink: #121315; --ink-2: #3a3c40; --muted: #6a6d73;
+    --line: rgba(18, 19, 21, .10); --wall-a: #cdd0d4; --wall-b: #8a8e94; --win-bg: rgba(250, 250, 251, .9);
+    --page: #f7f7f8; --ph: #e3e5e8; --tab-on: #ffffff;
+    --f-display: "Atkinson Hyperlegible Next", "Atkinson Local", ui-sans-serif, system-ui, sans-serif;
+    --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --f-ui: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1440px; height: 900px; overflow: hidden; background: var(--bg); color: var(--ink); }
+  body { position: relative; font: 400 17px/1.5 var(--f-display); -webkit-font-smoothing: antialiased; }
+  /* the picture lights the room: a faint warm and cool spill, as on the site */
+  .spill { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(38% 46% at 8% 92%, rgba(255, 190, 140, .30), transparent 70%),
+                radial-gradient(34% 42% at 94% 30%, rgba(140, 166, 255, .26), transparent 70%); }
+
+  header { position: absolute; top: 58px; left: 0; right: 0; text-align: center; }
+  h1 { font: 500 54px/1.06 var(--f-display); letter-spacing: -.03em; margin: 0; }
+  header p { font: 400 24px/1.4 var(--f-display); letter-spacing: -.01em; color: var(--muted); margin: 12px 0 0; }
+
+  /* the desktop: a soft wall the windows sit on */
+  .wall { position: absolute; left: 160px; right: 160px; top: 212px; height: 640px; border-radius: 28px; overflow: hidden;
+    background: radial-gradient(70% 90% at 78% 0%, rgba(255,255,255,.55), transparent 60%), linear-gradient(165deg, var(--wall-a), var(--wall-b));
+    box-shadow: inset 0 0 0 1px rgba(18, 19, 21, .08), 0 30px 80px rgba(18, 19, 21, .10); }
+
+  /* a browser window in the background, drawn plainly so the real windows stand out */
+  .browser { position: absolute; border-radius: 12px; background: var(--page); overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.06); }
+  .browser .bar { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: var(--win-bg); border-bottom: 1px solid var(--line); }
+  .browser .dot { width: 12px; height: 12px; border-radius: 50%; background: #d5d7da; }
+  .browser .tab { display: flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 8px; font: 500 14px/1 var(--f-ui); color: var(--muted); }
+  .browser .tab::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: #a7aaaf; }
+  .browser .tab.on { background: var(--tab-on); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+  .browser .tab:first-of-type { margin-left: 12px; }
+  .browser .pg { padding: 40px 46px; }
+  .browser .ph { height: 13px; border-radius: 4px; background: var(--ph); margin-bottom: 13px; }
+
+  /* a real capture of the floating video and the strip over it (capture.sh crops a 60 pt margin around it) */
+  .pip { position: absolute; overflow: hidden; border-radius: 12px;
+    box-shadow: 0 26px 60px rgba(0,0,0,.42), 0 0 0 1px rgba(255,255,255,.08); }
+  .pip img { position: absolute; left: -60px; top: -60px; width: auto; }
+  .ghost { opacity: .42; filter: saturate(.6); box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  .path { position: absolute; inset: 0; pointer-events: none; }
+
+  /* a real window capture, shadow and all */
+  .win { position: absolute; }
+
+  /* a menu bar with nothing in it but Undertitle's glyph */
+  .menubar { position: absolute; left: 0; right: 0; top: 0; height: 34px; display: flex; align-items: center; justify-content: flex-end; gap: 18px;
+    padding: 0 22px; background: rgba(246, 246, 248, .62); backdrop-filter: blur(20px); box-shadow: inset 0 -1px 0 rgba(0,0,0,.06);
+    font: 500 14px/1 var(--f-ui); color: rgba(0,0,0,.82); }
+  .menubar .glyph { width: 36px; height: 24px; border-radius: 6px; display: grid; place-items: center; background: rgba(0,0,0,.10); }
+  .menubar .clock { font-variant-numeric: tabular-nums; }
+
+  /* what crosses the connection */
+  .log { position: absolute; left: 50%; top: 224px; transform: translateX(-50%); width: 960px; border-radius: 22px; overflow: hidden;
+    background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(18, 19, 21, .10); }
+  .log .head { display: flex; justify-content: space-between; align-items: center; padding: 20px 28px; border-bottom: 1px solid var(--line);
+    font: 500 17px/1 var(--f-display); color: var(--ink-2); }
+  .log .head code { font: 400 15px/1 var(--f-mono); color: var(--muted); }
+  .log .row { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; gap: 18px; padding: 17px 28px; border-bottom: 1px solid var(--line); }
+  .log .type { font: 500 14px/1 var(--f-mono); color: var(--muted); }
+  .log .json { font: 400 16.5px/1.5 var(--f-mono); color: var(--ink-2); white-space: pre-wrap; }
+  .log .json .k { color: var(--muted); }
+  .log .json .s { color: var(--ink); font-weight: 500; }
+  .log .row.quiet .json, .log .row.quiet .type { opacity: .5; }
+  .log .foot { padding: 18px 28px 20px; font: 400 16px/1.45 var(--f-display); color: var(--muted); }
+</style>
+<div class="spill"></div>
+<header><h1></h1><p></p></header>
+<script src="capture/raw/sizes.js"></script>
+<script src="capture/raw/frames.js"></script>
+<script>
+const RAW = 'capture/raw/';
+const shot = new URLSearchParams(location.search).get('shot') || 'hero';
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+const head = (title, sub) => { document.querySelector('h1').textContent = title; document.querySelector('header p').textContent = sub; };
+const wall = () => document.body.appendChild(el('<div class="wall"></div>'));
+
+// Each capture's size in points is in capture/raw/sizes.js. The pip captures have a 60 pt margin.
+function pip(parent, name, { left, top, scale = 1, cls = '' }) {
+  const s = window.SIZES[name];
+  const box = el(`<div class="pip ${cls}"><img src="${RAW}${name}.png"></div>`);
+  Object.assign(box.style, { left: `${left}px`, top: `${top}px`, width: `${s.w}px`, height: `${s.h}px`, transform: `scale(${scale})`, transformOrigin: '0 0' });
+  box.querySelector('img').style.width = `${s.w + 120}px`;
+  parent.append(box);
+  return { left, top, w: s.w * scale, h: s.h * scale };
+}
+function win(parent, name, { left, top, scale = 1 }) {
+  const s = window.SIZES[name];
+  const img = el(`<img class="win" src="${RAW}${name}.png">`);
+  Object.assign(img.style, { left: `${left}px`, top: `${top}px`, width: `${s.w * scale}px` });
+  parent.append(img);
+}
+function browser(parent, { left, top, width, height }) {
+  const b = el(`<div class="browser"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+    <span class="tab">Night Train</span><span class="tab on">Mail</span></div><div class="pg">
+    <div class="ph" style="width:46%;height:22px;margin-bottom:30px"></div>
+    <div class="ph" style="width:92%"></div><div class="ph" style="width:84%"></div><div class="ph" style="width:88%"></div><div class="ph" style="width:64%"></div>
+    <div class="ph" style="width:100%;height:150px;margin-top:30px"></div></div></div>`);
+  Object.assign(b.style, { left: `${left}px`, top: `${top}px`, width: `${width}px`, height: `${height}px` });
+  parent.append(b);
+}
+const GLYPH = `<svg width="18" height="14" viewBox="0 0 18 14"><rect x=".75" y=".75" width="16.5" height="12.5" rx="3.5" fill="none" stroke="#000" stroke-width="1.5"/><rect x="4" y="8.25" width="10" height="2.5" rx="1.25"/></svg>`;
+
+const shots = {
+  hero() {
+    head('Subtitles that stay with the picture.', 'Pop a video out, and each line follows it onto a glass strip.');
+    const w = wall();
+    browser(w, { left: 44, top: 44, width: 640, height: 470 });
+    const s = window.SIZES['pip-large'];
+    pip(w, 'pip-large', { left: 1120 - s.w - 40, top: 640 - s.h - 40 });
+  },
+  follows() {
+    head('It goes where the window goes.', 'Drag it, resize it, swipe between desktops. The strip keeps its place.');
+    const w = wall();
+    // Where it was (smaller, faded) and where it is now: two real captures, the strip under each.
+    const a = pip(w, 'pip-small', { left: 44, top: 44, scale: .8, cls: 'ghost' });
+    const L = window.SIZES['pip-large'];
+    const b = pip(w, 'pip-large', { left: 1120 - L.w * .82 - 44, top: 640 - L.h * .82 - 44, scale: .82 });
+    const x1 = a.left + a.w + 16, y1 = a.top + a.h * .45, x2 = b.left + b.w * .3, y2 = b.top - 18;
+    const svg = el(`<svg class="path" viewBox="0 0 1120 640"><defs><marker id="m" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#fff"/></marker></defs>
+      <path d="M ${x1} ${y1} C ${x1 + 120} ${y1 - 6}, ${x2} ${y1 - 10}, ${x2} ${y2}"
+        fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="3" stroke-dasharray=".5 11" stroke-linecap="round" marker-end="url(#m)"/></svg>`);
+    w.prepend(svg);
+  },
+  setup() {
+    head('Ready in two steps.', 'Add the extension, float a video. Each step ticks itself as it happens.');
+    const w = wall();
+    const L = window.SIZES['pip-large'];
+    pip(w, 'pip-large', { left: 1120 - L.w * .7 - 60, top: 640 - L.h * .7 - 70, scale: .7 });
+    const s = window.SIZES['setup'];
+    win(w, 'setup', { left: 100, top: (640 - s.h * .98) / 2 + 6, scale: .98 });
+  },
+  menu() {
+    head('One click away, in the menu bar.', 'It says what it sees: the extension connected, and the floating video found.');
+    const w = wall();
+    const L = window.SIZES['pip-large'];
+    pip(w, 'pip-large', { left: 60, top: 640 - L.h * .86 - 50, scale: .86 });
+    const bar = el(`<div class="menubar"><span class="glyph">${GLYPH}</span><span class="clock">Fri 9:41 PM</span></div>`);
+    w.append(bar);
+    const m = window.SIZES['menu'];
+    const glyphX = 1120 - 22 - 104 - 18; // the glyph's centre, from the bar's padding and the clock's width
+    win(w, 'menu', { left: glyphX - m.w / 2, top: 34 + 4 - 18 }); // the capture has about 18 pt of shadow above the menu
+  },
+  private() {
+    head('Nothing leaves your Mac.', 'All the extension tells the app: the line, its time and the window’s size.');
+    const log = el(`<div class="log"><div class="head"><span>Extension → Undertitle</span><code>ws://127.0.0.1:38917</code></div></div>`);
+    const fmt = (f) => {
+      const parts = Object.entries(f).filter(([k]) => k !== 'type').map(([k, v]) =>
+        `<span class="k">${k}</span> ${typeof v === 'string' ? `<span class="s">“${v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, ' / ')}”</span>` : v}`);
+      return parts.join('   ') || '<span class="k">(nothing)</span>';
+    };
+    for (const f of window.FRAMES) {
+      const row = el(`<div class="row${f.type === 'line' ? '' : ' quiet'}"><span class="type">${f.type}</span><span class="json"></span></div>`);
+      row.querySelector('.json').innerHTML = fmt(f);
+      log.append(row);
+    }
+    log.append(el('<div class="foot">That’s all of it, over a connection that never leaves this Mac. No web address, no title, no account. Each line is held while it’s shown, then gone.</div>'));
+    document.body.append(log);
+  },
+};
+shots[shot]();
+window.ready = Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => {}))]);
+</script>
