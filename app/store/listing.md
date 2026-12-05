@@ -20,13 +20,12 @@ These block the listing, so they come first.
       in its own session. Until the team exists there's no App Store Connect
       record and no release signing (`DEVELOPMENT_TEAM: ""` in
       `app/project.yml`).
-- [ ] **An app icon.** The app has none yet (no asset catalog or `.icon` in
-      `app/Undertitle`), and App Store Connect rejects a build without one.
-      On macOS 26 that means an Icon Composer `.icon` file.
-- [ ] **Version 1.0.** `MARKETING_VERSION` is `0.1.0`, and the store shows
-      it on the listing. Ship `1.0` (and keep `CURRENT_PROJECT_VERSION`
-      going up with each upload).
-- [ ] **Export compliance.** Add `ITSAppUsesNonExemptEncryption: false` to
+- [x] **An app icon.** `app/Undertitle/AppIcon.icon`, an Icon Composer
+      file, set as `ASSETCATALOG_COMPILER_APPICON_NAME` in
+      `app/project.yml`.
+- [x] **Version 1.0.** `MARKETING_VERSION` is `1.0`. Keep
+      `CURRENT_PROJECT_VERSION` going up with each upload.
+- [x] **Export compliance.** `ITSAppUsesNonExemptEncryption: false` is in
       the target's `info.properties` in `app/project.yml`. The app makes no
       outgoing connections and uses plain `ws://` on loopback, so the answer
       is no encryption, and the key skips the question on every upload.
