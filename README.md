@@ -42,7 +42,7 @@ Streaming sites in Chromium browsers (Chrome, Dia, Arc, Brave, Edge), on macOS 2
 
 ### status
 
-The extension is in the Chrome Web Store. The Mac app is coming to the Mac App Store as 1.0, for $1.99 once. Or build it yourself from this repository, for free.
+The extension is in the Chrome Web Store. The Mac app is coming to Homebrew; until then, build it from this repository, as [`app/README.md`](app/README.md) describes.
 
 It has been tested on the real player in Dia. Only the launch service has a subtitle reader so far.
 
