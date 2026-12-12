@@ -11,7 +11,7 @@ import { EXTENSION_LINK, SITE } from "@/lib/site";
 const TITLE = "Undertitle privacy policy";
 /** Under 160 characters, so search results and share cards don't cut it off. */
 const DESCRIPTION =
-  "What the Undertitle Mac app, its browser extension and this site do with your data: subtitle lines stay on your Mac, and the waitlist keeps only your email.";
+  "What the Undertitle Mac app, its browser extension and this site do with your data: subtitle lines stay on your Mac, and the site no longer asks for email.";
 const UPDATED = "12 December 2026";
 
 export const metadata: Metadata = {
@@ -75,13 +75,18 @@ export default function Privacy() {
         <section aria-labelledby="site">
           <h2 id="site">This site and the waitlist</h2>
           <p>
-            If you join the waitlist, we keep your email address and the language your browser asked for, so we can tell
-            you when Undertitle ships. They are stored with Resend, the service that sends our email. You can leave at
-            any time with the unsubscribe link in any email, or by writing to us.
+            The site is hosted on Vercel, which keeps standard server logs, such as IP addresses, to run and protect the
+            service. The site sets no tracking cookies and runs no analytics, and it no longer asks for anything.
           </p>
           <p>
-            The site is hosted on Vercel, which keeps standard server logs, such as IP addresses, to run and protect the
-            service. The site sets no tracking cookies and runs no analytics.
+            The site used to have a waitlist. It is closed, and no new addresses are collected. If you joined it, we
+            still keep your email address and the language your browser asked for, stored with Resend, the
+            service that sends our email. We use them only to send you news of Undertitle, such as the note on the day
+            it ships.
+          </p>
+          <p>
+            To stop the emails, use the unsubscribe link in any of them. To have your address deleted, write to{" "}
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
           </p>
         </section>
 

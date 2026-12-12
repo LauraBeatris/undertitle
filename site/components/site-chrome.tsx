@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { UndertitleIcon } from "@/components/icons";
+import { GitHubIcon, UndertitleIcon } from "@/components/icons";
 import { PIP_GUIDE, PRIVACY } from "@/lib/routes";
 import { EXTENSION_LINK, SITE } from "@/lib/site";
 
@@ -22,9 +22,10 @@ export function MenuBar() {
       </Link>
       <Link href="/#price">Price</Link>
       <span className="spacer" />
-      <Link className="ext opt" href="/#end">
-        Join the waitlist
-      </Link>
+      <a className="ext" href={SITE.repo} aria-label="Undertitle on GitHub">
+        <GitHubIcon />
+        <span className="opt">GitHub</span>
+      </a>
     </nav>
   );
 }
@@ -47,7 +48,6 @@ export function SiteFooter() {
             <b>Buy</b>
             <Link href="/#price">Price</Link>
             <Link href="/#faq">Questions</Link>
-            <Link href="/#end">Waitlist</Link>
           </div>
           <div>
             <b>Read</b>
@@ -60,6 +60,7 @@ export function SiteFooter() {
             <b>Status</b>
             <span>Early exploration</span>
             <span>Coming to the Mac App Store</span>
+            <span>Open source, MIT license</span>
           </div>
         </div>
         <p className="fine">
@@ -74,12 +75,32 @@ export function SiteFooter() {
   );
 }
 
+/** The page's one call to action. Until there is a Mac App Store link to put here, it goes to the source. */
 export function CtaStrip() {
   return (
-    <Link className="cta-strip" href="/#end">
-      Join the waitlist
+    <a className="cta-strip" href={SITE.repo}>
+      Source on GitHub
       <span className="sub">Coming to the Mac App Store</span>
-    </Link>
+    </a>
+  );
+}
+
+/** How every page ends: the line once more, and the two things that can be had today. */
+export function Closing() {
+  return (
+    <section className="end wrap" id="end" aria-labelledby="end-h">
+      <h2 id="end-h">Keep the words with the picture.</h2>
+      <div className="actions">
+        <a className="btn dark" href={SITE.repo}>
+          <GitHubIcon />
+          Source on GitHub
+        </a>
+        <a className="btn ghost" href={EXTENSION_LINK}>
+          Get the extension
+        </a>
+      </div>
+      <p className="note">The Mac app is coming to the Mac App Store. Until then, you can build it from the source.</p>
+    </section>
   );
 }
 

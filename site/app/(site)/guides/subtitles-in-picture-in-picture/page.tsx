@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { WaitlistForm } from "@/components/waitlist-form";
+import { Closing } from "@/components/site-chrome";
 import { SITE } from "@/lib/site";
 
 const DESCRIPTION =
@@ -91,8 +91,8 @@ export default function PipSubtitlesGuide() {
             leaves your Mac.
           </p>
           <p>
-            Undertitle isn&apos;t out yet. It is coming to the Mac App Store; leave your email below and you&apos;ll
-            hear once, on the day it ships.
+            Undertitle isn&apos;t out yet. It is coming to the Mac App Store. It is open source, so until then you can
+            build it from <a href={SITE.repo}>the code on GitHub</a>.
           </p>
         </section>
 
@@ -105,10 +105,7 @@ export default function PipSubtitlesGuide() {
         </section>
       </article>
 
-      <section className="end wrap" id="end" aria-labelledby="end-h">
-        <h2 id="end-h">Keep the words with the picture.</h2>
-        <WaitlistForm />
-      </section>
+      <Closing />
     </main>
   );
 }

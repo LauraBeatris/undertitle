@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 /**
  * Hides the call-to-action strip while something that repeats it or sits under it is on screen:
- * the closing waitlist section on the home page, and the footer on every page.
+ * the closing section, which holds the same link, and the footer on every page.
  */
 export function PageEffects() {
   const pathname = usePathname();

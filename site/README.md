@@ -7,15 +7,17 @@ npm install
 npm run dev
 ```
 
-Copy `.env.example` to `.env.local` to make the waitlist save addresses. Without it, the form still works and logs the address instead.
+It needs no environment variables. `.env.example` lists the one optional setting.
 
 ### routes
 
 - `/`: the landing page, in `app/(site)/page.tsx`.
 - `/guides/subtitles-in-picture-in-picture`: the guide for people searching for the problem.
-- `/waitlist`: a focused page for shared links, with one picture, one line and the form. It sits outside the `(site)` group on purpose, so it has no menu bar or footer.
+- `/privacy`: the privacy policy. The extension's store listing links to it.
+- `/extension`: redirects to the extension's store listing; see `EXTENSION_STORE_URL` in `lib/site.ts`.
+- `/waitlist`: redirects to `/`. The waitlist is closed, and the link was shared.
 
-Home and the guides share `app/(site)/layout.tsx`: the menu bar, the footer and the call-to-action strip.
+Every page shares `app/(site)/layout.tsx`: the menu bar, the footer and the call-to-action strip. The strip and the closing section on each page link to the source on GitHub, until there is a Mac App Store link to put there.
 
 ### where things live
 
@@ -27,8 +29,8 @@ Home and the guides share `app/(site)/layout.tsx`: the menu bar, the footer and 
 - `lib/share-card.tsx` draws the Open Graph images. Each page passes its own line for the strip.
 - `app/icon.svg` is the favicon source: a dark picture with a light subtitle strip. After changing it, run `npm run icons` to regenerate `app/favicon.ico` and `app/apple-icon.png`.
 
-### the waitlist
+### email
 
-`components/waitlist-form.tsx` posts to `joinWaitlist` in `app/actions.ts`. It rate-limits by IP (`lib/rate-limit.ts`), saves the address as a Resend contact in the waitlist segment, and sends a `waitlist.joined` event. That event starts the "Undertitle waitlist welcome" automation in Resend, which sends the welcome note in English or Portuguese from the templates `undertitle-waitlist-welcome-en` and `-pt`. Edit the copy there, not here. `.env.example` lists the two variables it reads.
+The site sends no email and collects no addresses. The waitlist it used to have is closed.
 
-`public/email/logo.png` is the logo those templates load from undertitle.app, so it has to stay at that path.
+`public/email/logo.png` is the logo Undertitle's emails load from undertitle.app, so it has to stay at that path.

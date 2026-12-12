@@ -3,9 +3,8 @@ import { FaqItem } from "@/components/faq-item";
 import { HeroStage } from "@/components/hero-stage";
 import { HowItWorks } from "@/components/how-it-works";
 import { LockIcon, QuestionIcon, StepsIcon, TagIcon, TextSizeIcon } from "@/components/icons";
-import { SectionTile } from "@/components/site-chrome";
+import { Closing, SectionTile } from "@/components/site-chrome";
 import { TravelLog } from "@/components/travel-log";
-import { WaitlistForm } from "@/components/waitlist-form";
 import { SITE } from "@/lib/site";
 
 const FAQ = [
@@ -32,7 +31,7 @@ const FAQ = [
 ];
 
 /* Kept in one place so the hero and the price card never disagree. */
-const FACTS = ["Mac App Store", "macOS 26+", `$${SITE.price} once`, "No account"];
+const FACTS = ["Mac App Store", "macOS 26+", `$${SITE.price} once`, "No account", "Open source"];
 
 /** What search engines and answer engines read: the app, its price, and the questions above. */
 const STRUCTURED_DATA = {
@@ -196,10 +195,7 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="end wrap" id="end" aria-labelledby="end-h">
-        <h2 id="end-h">Keep the words with the picture.</h2>
-        <WaitlistForm />
-      </section>
+      <Closing />
     </main>
   );
 }

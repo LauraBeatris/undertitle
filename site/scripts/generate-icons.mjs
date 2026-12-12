@@ -1,7 +1,7 @@
 // Renders app/icon.svg into the raster icons Next.js serves:
 //   app/favicon.ico   16, 32 and 48px PNGs in one ICO (fallback for /favicon.ico)
 //   app/apple-icon.png 180px, full bleed (iOS rounds the corners itself)
-//   public/email/logo.png 120px with the rounded tile, shown at 40px in the Resend waitlist templates
+//   public/email/logo.png 120px with the rounded tile, shown at 40px in the Resend email templates
 // Run with: npm run icons
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
@@ -39,7 +39,7 @@ const square = svg
   .replace(/<rect x="0\.5"[^>]*\/>\n/, "");
 await writeFile(new URL("../app/apple-icon.png", import.meta.url), await png(square, 180));
 
-// email/logo.png: the rounded tile as-is, at 3x the 40px it is shown at in the waitlist emails
+// email/logo.png: the rounded tile as-is, at 3x the 40px it is shown at in the emails
 await mkdir(new URL("../public/email/", import.meta.url), { recursive: true });
 await writeFile(new URL("../public/email/logo.png", import.meta.url), await png(svg, 120));
 
