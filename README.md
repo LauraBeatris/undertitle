@@ -1,6 +1,10 @@
+<p><img src="docs/media/mark.svg" width="56" alt="The Undertitle mark: a dark picture with a light subtitle strip along its foot."></p>
+
 # undertitle
 
 *the words stay, even after the tab is gone.*
+
+<p><img src="docs/media/floating.png" width="100%" alt="A video floating in picture-in-picture over a browser window whose Mail tab is in front. A glass strip along the foot of the picture carries the subtitle: “Did you hear that?” “It's only the rain.”"></p>
 
 &nbsp;
 
@@ -11,6 +15,8 @@ A quiet Mac app that lays a Liquid Glass subtitle strip over the browser's pictu
 When a streaming video pops out into picture-in-picture, its subtitles often stay behind on the page. Many players draw them as text on the website, not inside the video, so the floating window shows the picture and nothing else. Undertitle puts the line back where it belongs, under the picture, in its own type.
 
 It lives in the menu bar. No Dock icon, no window. It only appears while a video floats.
+
+<p><img src="docs/media/menu.png" width="320" alt="Undertitle's menu, open under its menu bar icon: an on and off switch, three text sizes, the extension connected, a video floating in Google Chrome, and a switch to open at login."></p>
 
 &nbsp;
 
@@ -26,7 +32,13 @@ It lives in the menu bar. No Dock icon, no window. It only appears while a video
 4  a liquid glass strip settles over the video
 ```
 
+<p><a href="app/store/app-preview-1.mp4"><img src="docs/media/preview.webp" width="100%" alt="A recording of the app. A show called Night Train plays in a browser window, then pops out into a small floating window, and each subtitle line appears on a glass strip under the picture. The strip stays with the window while it is dragged and resized, and fades while the pointer rests on it."></a></p>
+
+The app itself, recorded, with an invented show. The [full recording](app/store/app-preview-1.mp4) is sharper.
+
 The connection is a WebSocket that never leaves your Mac. Only the line, its time in the video, and the size of the floating window cross it: no URLs, titles or ids. The strip shows exactly the line the player is showing, lets every click pass through, and fades when the cursor is over the window, so the browser's own controls stay in reach.
+
+<p><img src="docs/media/private.png" width="760" alt="Everything the extension sends the app, listed as it crosses the local connection: a hello, the floating window's size, four subtitle lines with their times, and a ping. No web address, no title, no account."></p>
 
 The app asks for no permissions. It finds the floating window by its shape and layer, never by reading window titles, so it needs neither Screen Recording nor Accessibility.
 
@@ -57,6 +69,7 @@ Or build it yourself from this repository, for free.
 | [`app/`](app) | The Mac app. Swift, generated with XcodeGen. Its README covers building, the tests, and trying it without the extension. |
 | [`extension/`](extension) | The browser extension. TypeScript, Manifest V3. Its README covers building, loading it unpacked, and the hand test on the real player. |
 | [`docs/protocol.md`](docs/protocol.md) | The contract between the two: every frame that crosses the local connection. |
+| [`docs/media/`](docs/media) | The pictures on this page, cut from the store's own by `make.sh`. |
 | [`site/`](site) | The landing page at [undertitle.app](https://undertitle.app), with the waitlist and the guide. Next.js. |
 
 Each folder stands on its own, with its own build.
