@@ -4,6 +4,9 @@
 .LSOverride
 ._*
 
+# Local tooling
+.claude/
+
 # Xcode
 build/
 DerivedData/

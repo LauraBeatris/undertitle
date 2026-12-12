@@ -12,7 +12,7 @@ const TITLE = "Undertitle privacy policy";
 /** Under 160 characters, so search results and share cards don't cut it off. */
 const DESCRIPTION =
   "What the Undertitle Mac app, its browser extension and this site do with your data: subtitle lines stay on your Mac, and the waitlist keeps only your email.";
-const UPDATED = "22 November 2026";
+const UPDATED = "12 December 2026";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -90,6 +90,14 @@ export default function Privacy() {
           <p>
             We don&apos;t sell or share your data, don&apos;t use it for advertising, and don&apos;t use it for anything
             except the features described here.
+          </p>
+        </section>
+
+        <section aria-labelledby="source">
+          <h2 id="source">Open source</h2>
+          <p>
+            The Mac app, the extension and this site are open source. Everything described here can be checked in{" "}
+            <a href={SITE.repo}>the code on GitHub</a>.
           </p>
         </section>
 

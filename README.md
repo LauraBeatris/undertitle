@@ -46,6 +46,8 @@ macOS 26 and later, because the strip is made of Liquid Glass and has no fallbac
 
 $1.99 once, on the Mac App Store. No account, no subscription.
 
+Or build it yourself from this repository, for free.
+
 &nbsp;
 
 ### what's here
@@ -69,11 +71,11 @@ The extension has also passed its hand test on the real player in Dia, against a
 
 The two have now run together on the real player in Dia, and every step passed. The strip appeared within 150 ms of the pop-out and kept to the window's foot through drags, resizes and desktop swipes, which the app follows on its own. It came back within 3 seconds of the app restarting mid-video. Details are in [`app/README.md`](app/README.md).
 
-The app now walks people through setting it up: a window that ticks off adding the extension and floating a first video as it sees them happen, with an "Open at login" switch. Its "Add the extension" button opens undertitle.app/extension, which points to the waitlist until the extension has a store listing.
+The app now walks people through setting it up: a window that ticks off adding the extension and floating a first video as it sees them happen, with an "Open at login" switch. Its "Add the extension" button opens undertitle.app/extension, which sends people to the extension's Chrome Web Store listing.
 
 It also has a settings window: the text size, seen on the real strip, the extension's status, and opening at login.
 
-Not built yet: the extension's store listing, the App Store purchase and listing. Only the launch service has a subtitle reader, and Chrome, Arc, Brave and Edge are untested.
+The extension is in the Chrome Web Store. The Mac app is not out yet: it is coming to the Mac App Store as 1.0. Only the launch service has a subtitle reader, and Chrome, Arc, Brave and Edge are untested.
 
 The landing page is live and collecting a waitlist in Resend. Everyone on it gets one note on launch day.
 
@@ -81,4 +83,8 @@ The landing page is live and collecting a waitlist in Resend. Everyone on it get
 
 ### source
 
-Undertitle is closed source. This repository is private.
+Undertitle is open source, under the [MIT license](LICENSE). Read it, build it, change it.
+
+The Mac App Store build is this same code, signed and kept up to date for you. If you publish a fork, please give it its own name and icon.
+
+To help, see [CONTRIBUTING.md](CONTRIBUTING.md).

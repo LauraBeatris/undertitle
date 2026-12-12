@@ -22,6 +22,9 @@ export const SITE = {
 
   /** A Resend inbox, and the address the waitlist emails come from, so replies land in the same place. */
   email: "hello@undertitle.app",
+
+  /** The public source: the Mac app, the extension and this site, under the MIT license. */
+  repo: "https://github.com/LauraBeatris/undertitle",
 } as const;
 
 /**

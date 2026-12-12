@@ -54,6 +54,7 @@ export function SiteFooter() {
             <Link href={PIP_GUIDE}>Subtitles in picture-in-picture</Link>
             <Link href={EXTENSION_LINK}>Browser extension</Link>
             <Link href={PRIVACY}>Privacy policy</Link>
+            <a href={SITE.repo}>Source on GitHub</a>
           </div>
           <div>
             <b>Status</b>

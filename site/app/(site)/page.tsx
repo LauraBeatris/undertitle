@@ -25,6 +25,10 @@ const FAQ = [
     q: "Why macOS 26?",
     a: "The strip uses Apple's Liquid Glass material, which arrived in macOS 26. There is no fallback look.",
   },
+  {
+    q: "Is Undertitle open source?",
+    a: "Yes. The Mac app, the browser extension and this site are public on GitHub under the MIT license, so you can read exactly what the extension sends, or build the app yourself. The Mac App Store version is the same code, signed and kept up to date for you.",
+  },
 ];
 
 /* Kept in one place so the hero and the price card never disagree. */
@@ -57,6 +61,8 @@ const STRUCTURED_DATA = {
         priceCurrency: SITE.currency,
         availability: "https://schema.org/PreOrder",
       },
+      license: "https://opensource.org/license/mit",
+      sameAs: [SITE.repo],
     },
     {
       "@type": "FAQPage",
@@ -132,7 +138,8 @@ export default function Home() {
         <div className="wrap">
           <p className="private-copy">
             Undertitle only reads the subtitle line while a video from a supported site is in picture-in-picture.
-            Everywhere else, it does nothing.
+            Everywhere else, it does nothing. The source is open, so you can <a href={SITE.repo}>read the code</a>{" "}
+            and see for yourself.
           </p>
         </div>
       </section>
