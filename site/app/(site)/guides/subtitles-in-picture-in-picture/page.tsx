@@ -91,8 +91,8 @@ export default function PipSubtitlesGuide() {
             leaves your Mac.
           </p>
           <p>
-            Undertitle isn&apos;t out yet. It is coming to the Mac App Store. It is open source, so until then you can
-            build it from <a href={SITE.repo}>the code on GitHub</a>.
+            Undertitle is free and open source. There is no download yet: a Homebrew install is coming, and until then
+            you can build it from <a href={SITE.repo}>the code on GitHub</a>.
           </p>
         </section>
 

@@ -17,12 +17,12 @@ It needs no environment variables. `.env.example` lists the one optional setting
 - `/extension`: redirects to the extension's store listing; see `EXTENSION_STORE_URL` in `lib/site.ts`.
 - `/waitlist`: redirects to `/`. The waitlist is closed, and the link was shared.
 
-Every page shares `app/(site)/layout.tsx`: the menu bar, the footer and the call-to-action strip. The strip and the closing section on each page link to the source on GitHub, until there is a Mac App Store link to put there.
+Every page shares `app/(site)/layout.tsx`: the menu bar, the footer and the call-to-action strip. The strip and the closing section on each page link to the source on GitHub, until there is a Homebrew install to point to.
 
 ### where things live
 
 - `app/globals.css` holds the tokens and every style.
-- `lib/site.ts` is the one source for the name, domain, price, requirements and contact address. The SEO tags, sitemap, structured data and price card all read from it.
+- `lib/site.ts` is the one source for the name, domain, requirements, contact address and repository. The SEO tags, sitemap and structured data all read from it.
 - `lib/routes.ts` names the internal paths.
 - `components/hero-stage.tsx` is the interactive desktop: switch to Mail and the video flies into picture-in-picture.
 - `lib/subtitles.ts` is the shared clock, so every strip on the page shows the same line at the same time.

@@ -20,7 +20,7 @@ export function MenuBar() {
       <Link className="opt" href="/#private">
         Private
       </Link>
-      <Link href="/#price">Price</Link>
+      <Link href="/#get">Get it</Link>
       <span className="spacer" />
       <a className="ext" href={SITE.repo} aria-label="Undertitle on GitHub">
         <GitHubIcon />
@@ -45,8 +45,8 @@ export function SiteFooter() {
             </a>
           </div>
           <div>
-            <b>Buy</b>
-            <Link href="/#price">Price</Link>
+            <b>Get it</b>
+            <Link href="/#get">Install</Link>
             <Link href="/#faq">Questions</Link>
           </div>
           <div>
@@ -59,7 +59,7 @@ export function SiteFooter() {
           <div>
             <b>Status</b>
             <span>Early exploration</span>
-            <span>Coming to the Mac App Store</span>
+            <span>Coming to Homebrew</span>
             <span>Open source, MIT license</span>
           </div>
         </div>
@@ -75,12 +75,12 @@ export function SiteFooter() {
   );
 }
 
-/** The page's one call to action. Until there is a Mac App Store link to put here, it goes to the source. */
+/** The page's one call to action. Until there is a Homebrew install to point to, it goes to the source. */
 export function CtaStrip() {
   return (
     <a className="cta-strip" href={SITE.repo}>
       Source on GitHub
-      <span className="sub">Coming to the Mac App Store</span>
+      <span className="sub">Coming to Homebrew</span>
     </a>
   );
 }
@@ -99,7 +99,7 @@ export function Closing() {
           Get the extension
         </a>
       </div>
-      <p className="note">The Mac app is coming to the Mac App Store. Until then, you can build it from the source.</p>
+      <p className="note">The Mac app is coming to Homebrew. Until then, you can build it from the source.</p>
     </section>
   );
 }

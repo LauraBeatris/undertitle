@@ -112,16 +112,11 @@ export function TextSizeIcon(props: IconProps) {
   );
 }
 
-export function TagIcon(props: IconProps) {
+export function DownloadIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" {...props}>
-      <path
-        d="M2.25 3.5v3.6c0 .4.16.78.44 1.06l5.6 5.6a1.5 1.5 0 0 0 2.12 0l3.17-3.17a1.5 1.5 0 0 0 0-2.12l-5.6-5.6a1.5 1.5 0 0 0-1.06-.44H3.5c-.69 0-1.25.56-1.25 1.25z"
-        stroke="currentColor"
-        strokeWidth="1.4"
-        strokeLinejoin="round"
-      />
-      <circle cx="5.25" cy="5.25" r="1.1" fill="currentColor" />
+      <path d="M8 2.25v7.5M4.75 6.75L8 10l3.25-3.25" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M2.5 11v1.25c0 .83.67 1.5 1.5 1.5h8c.83 0 1.5-.67 1.5-1.5V11" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
   );
 }

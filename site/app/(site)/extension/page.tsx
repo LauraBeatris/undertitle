@@ -57,8 +57,7 @@ export default function Extension() {
         <section aria-labelledby="when">
           <h2 id="when">It isn&apos;t in the store yet</h2>
           <p>
-            The extension isn&apos;t listed in an extension store yet. It arrives on launch day, together with the app on
-            the Mac App Store, and from then on this page takes you straight to it.
+            The extension isn&apos;t listed in an extension store yet. Once it is, this page takes you straight to it.
           </p>
           <p>
             Until then, you can build it from <a href={SITE.repo}>the code on GitHub</a> and load it yourself.
