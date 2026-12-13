@@ -84,7 +84,6 @@ export default function Home() {
       />
       <header className="hero wrap">
         <p className="voice">Subtitles that stay with the picture.</p>
-        <BrewCommand />
         <HeroStage
           title={
             <h1 className="wordmark" aria-label="Undertitle">
@@ -97,6 +96,7 @@ export default function Home() {
             <li key={fact}>{fact}</li>
           ))}
         </ul>
+        <BrewCommand />
       </header>
 
       <section className="block wrap" id="how" aria-labelledby="how-h">

@@ -107,9 +107,9 @@ section { scroll-margin-top: 96px; }
 
 /* ---------- hero ---------- */
 .hero { padding-top: calc(78px + env(safe-area-inset-top, 0px)); text-align: center; }
-.hero .voice { font-size: clamp(19px, 2.2vw, 24px); color: var(--ink-2); margin-bottom: 14px; }
-/* the install line sits right under the tagline, so it is on screen before anyone scrolls */
-.hero .brew { margin: 0 auto clamp(24px, 3.4vw, 40px); }
+.hero .voice { font-size: clamp(19px, 2.2vw, 24px); color: var(--ink-2); margin-bottom: clamp(20px, 3vw, 32px); }
+/* the install line closes the hero: after what it is, how to get it */
+.hero .brew { margin: clamp(22px, 3vw, 32px) auto 0; }
 .wordmark {
   /* the name sits under the picture, the way a subtitle does */
   font: 500 clamp(64px, 16vw, 224px)/.9 var(--f-display); letter-spacing: -.05em; margin: clamp(14px, 2vw, 26px) 0 0;
@@ -120,11 +120,11 @@ section { scroll-margin-top: 96px; }
 @keyframes rise { from { opacity: 0; transform: translateY(var(--rise, 16px)); } }
 @keyframes fade-in { from { opacity: 0; } }
 .hero .voice { animation: rise .7s var(--ease) both; }
-.hero .brew { --rise: 10px; animation: rise .7s var(--ease) 60ms both; }
-.hero .stage-wrap { --rise: 28px; animation: rise .9s var(--ease) 120ms both; }
+.hero .stage-wrap { --rise: 28px; animation: rise .9s var(--ease) 80ms both; }
 .hero .wordmark { --rise: 10px; animation: rise .7s var(--ease) 380ms both; }
 .hero .under { animation: fade-in .6s var(--ease) 460ms both; }
 .hero .facts { animation: fade-in .6s var(--ease) 560ms both; }
+.hero .brew { --rise: 8px; animation: rise .6s var(--ease) 620ms both; }
 
 
 /* the plain facts, under the picture, so nobody has to scroll to know what this is */
