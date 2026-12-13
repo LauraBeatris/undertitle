@@ -5,7 +5,6 @@ import { EXTENSION_STORE_URL, SITE } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE.url, changeFrequency: "monthly", priority: 1 },
-    { url: `${SITE.url}/waitlist`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/guides/subtitles-in-picture-in-picture`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/privacy`, changeFrequency: "yearly", priority: 0.3 },
     // Once the extension is in a store, /extension only redirects there, and a redirect doesn't belong in a sitemap.

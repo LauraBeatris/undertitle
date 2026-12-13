@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { WaitlistForm } from "@/components/waitlist-form";
+import { Closing } from "@/components/site-chrome";
 import { EXTENSION } from "@/lib/routes";
 import { SITE } from "@/lib/site";
 
@@ -57,17 +57,15 @@ export default function Extension() {
         <section aria-labelledby="when">
           <h2 id="when">It isn&apos;t in the store yet</h2>
           <p>
-            The extension isn&apos;t listed in an extension store yet. It arrives on launch day, together with the app on
-            the Mac App Store, and from then on this page takes you straight to it.
+            The extension isn&apos;t listed in an extension store yet. Once it is, this page takes you straight to it.
           </p>
-          <p>Leave your email below and you&apos;ll hear once, on the day it ships.</p>
+          <p>
+            Until then, you can build it from <a href={SITE.repo}>the code on GitHub</a> and load it yourself.
+          </p>
         </section>
       </article>
 
-      <section className="end wrap" id="end" aria-labelledby="end-h">
-        <h2 id="end-h">Keep the words with the picture.</h2>
-        <WaitlistForm />
-      </section>
+      <Closing />
     </main>
   );
 }
