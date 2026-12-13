@@ -75,7 +75,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           repository: ${{ github.repository_owner }}/homebrew-tap
-          token: ${{ secrets.TAP_GITHUB_TOKEN }}
+          # A deploy key with write access to the tap only.
+          ssh-key: ${{ secrets.TAP_DEPLOY_KEY }}
           path: tap
 
       - name: Move the cask to this release

@@ -33,7 +33,12 @@ The cask is edited in this repository, never in the tap: the next release overwr
 
 **Notary key.** In App Store Connect, under Users and Access → Integrations → Team Keys, create a key with the Developer role. Download the `.p8` (it can be downloaded once) and note its key ID and the issuer ID.
 
-**The tap.** Create the public repository `LauraBeatris/homebrew-tap` with an empty `Casks/` folder (a `README.md` is enough for the first commit). Then create a fine-grained personal access token with *Contents: read and write* on that repository only.
+**The tap.** The public repository `LauraBeatris/homebrew-tap`, with a `Casks/` folder. The workflow pushes to it with a deploy key that has write access to that repository only:
+
+```bash
+ssh-keygen -t ed25519 -N "" -C "undertitle release workflow" -f tap_deploy_key
+gh repo deploy-key add tap_deploy_key.pub -R LauraBeatris/homebrew-tap --allow-write --title "undertitle release workflow"
+```
 
 **Repository settings** (Settings → Secrets and variables → Actions):
 
@@ -45,7 +50,7 @@ The cask is edited in this repository, never in the tap: the next release overwr
 | `NOTARY_KEY_P8` | secret | `base64 -i AuthKey_XXXX.p8 \| pbcopy` |
 | `NOTARY_KEY_ID` | secret | The key ID |
 | `NOTARY_ISSUER_ID` | secret | The issuer ID |
-| `TAP_GITHUB_TOKEN` | secret | The fine-grained token |
+| `TAP_DEPLOY_KEY` | secret | `gh secret set TAP_DEPLOY_KEY < tap_deploy_key` (the private half) |
 
 If the developer membership moves to another team, the certificate and the notary key move with it: issue new ones under the new team and replace the secrets and the variable.
 
