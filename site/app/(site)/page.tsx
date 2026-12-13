@@ -3,6 +3,7 @@ import { FaqItem } from "@/components/faq-item";
 import { HeroStage } from "@/components/hero-stage";
 import { HowItWorks } from "@/components/how-it-works";
 import { DownloadIcon, LockIcon, QuestionIcon, StepsIcon, TextSizeIcon } from "@/components/icons";
+import { BrewCommand } from "@/components/brew-command";
 import { Closing, SectionTile } from "@/components/site-chrome";
 import { TravelLog } from "@/components/travel-log";
 import { SITE } from "@/lib/site";
@@ -18,7 +19,7 @@ const FAQ = [
   },
   {
     q: "Which streaming services does it work with?",
-    a: "Supported services will be listed here when the Homebrew install is ready. Each one gets its own small subtitle reader, so the list can grow without changing the app.",
+    a: "One so far. Each service gets its own small subtitle reader, so the list can grow without changing the app.",
   },
   {
     q: "Why macOS 26?",
@@ -30,12 +31,12 @@ const FAQ = [
   },
   {
     q: "How do I install Undertitle?",
-    a: "Today, by building the Mac app from the source on GitHub; the repository has the steps. A Homebrew install is coming. The browser extension is in the Chrome Web Store.",
+    a: `With Homebrew: ${SITE.brew}. Or build it from the source on GitHub; the repository has the steps. The Mac app works with the browser extension, which is in the Chrome Web Store.`,
   },
 ];
 
 /* The plain facts under the picture. The "Get it" card further down says the same things at more length. */
-const FACTS = ["Free", "Open source", "macOS 26+", "No account"];
+const FACTS = ["Free", "Open source", "macOS 26+"];
 
 /** What search engines and answer engines read: the app and the questions above. */
 const STRUCTURED_DATA = {
@@ -143,7 +144,7 @@ export default function Home() {
 
       <section className="block wrap" id="get" aria-labelledby="get-h">
         <div className="get">
-          <div style={{ display: "grid", gap: 18, justifyItems: "start" }}>
+          <div className="get-copy">
             <SectionTile>
               <DownloadIcon />
             </SectionTile>
@@ -154,8 +155,9 @@ export default function Home() {
               and open.
             </h2>
             <p className="voice">
-              Build it from <a href={SITE.repo}>the source</a> today. A Homebrew install is coming.
+              Install it with Homebrew, or build it from <a href={SITE.repo}>the source</a>.
             </p>
+            <BrewCommand />
           </div>
           <ul className="glass">
             <li>
@@ -167,12 +169,8 @@ export default function Home() {
               <span>MIT</span>
             </li>
             <li>
-              <span>Today</span>
-              <span>Build from source</span>
-            </li>
-            <li>
-              <span>Soon</span>
-              <span>Homebrew</span>
+              <span>Install</span>
+              <span>Homebrew or source</span>
             </li>
             <li>
               <span>Requires</span>

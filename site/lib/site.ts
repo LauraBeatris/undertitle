@@ -23,6 +23,9 @@ export const SITE = {
 
   /** The public source: the Mac app, the extension and this site, under the MIT license. */
   repo: "https://github.com/LauraBeatris/undertitle",
+
+  /** How the Mac app installs. The page shows it and copies it as written. */
+  brew: "brew install --cask laurabeatris/tap/undertitle",
 } as const;
 
 /**

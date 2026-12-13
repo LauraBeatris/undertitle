@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { BrewCommand } from "@/components/brew-command";
 import { GitHubIcon, UndertitleIcon } from "@/components/icons";
 import { PIP_GUIDE, PRIVACY } from "@/lib/routes";
 import { EXTENSION_LINK, SITE } from "@/lib/site";
@@ -54,13 +55,12 @@ export function SiteFooter() {
             <Link href={PIP_GUIDE}>Subtitles in picture-in-picture</Link>
             <Link href={EXTENSION_LINK}>Browser extension</Link>
             <Link href={PRIVACY}>Privacy policy</Link>
-            <a href={SITE.repo}>Source on GitHub</a>
           </div>
           <div>
-            <b>Status</b>
-            <span>Early exploration</span>
-            <span>Coming to Homebrew</span>
-            <span>Open source, MIT license</span>
+            <b>Source</b>
+            <a href={SITE.repo}>Code on GitHub</a>
+            <a href={`${SITE.repo}/blob/main/LICENSE`}>MIT license</a>
+            <a href={`${SITE.repo}/blob/main/CONTRIBUTING.md`}>Contributing</a>
           </div>
         </div>
         <p className="fine">
@@ -75,23 +75,24 @@ export function SiteFooter() {
   );
 }
 
-/** The page's one call to action. Until there is a Homebrew install to point to, it goes to the source. */
+/** The page's one call to action: the install, in the "Get it" section of the home page. */
 export function CtaStrip() {
   return (
-    <a className="cta-strip" href={SITE.repo}>
-      Source on GitHub
-      <span className="sub">Coming to Homebrew</span>
-    </a>
+    <Link className="cta-strip" href="/#get">
+      Install with Homebrew
+      <span className="sub">Free and open source</span>
+    </Link>
   );
 }
 
-/** How every page ends: the line once more, and the two things that can be had today. */
+/** How every page ends: the line once more, the install, and the other two ways in. */
 export function Closing() {
   return (
     <section className="end wrap" id="end" aria-labelledby="end-h">
       <h2 id="end-h">Keep the words with the picture.</h2>
+      <BrewCommand />
       <div className="actions">
-        <a className="btn dark" href={SITE.repo}>
+        <a className="btn ghost" href={SITE.repo}>
           <GitHubIcon />
           Source on GitHub
         </a>
@@ -99,7 +100,6 @@ export function Closing() {
           Get the extension
         </a>
       </div>
-      <p className="note">The Mac app is coming to Homebrew. Until then, you can build it from the source.</p>
     </section>
   );
 }
