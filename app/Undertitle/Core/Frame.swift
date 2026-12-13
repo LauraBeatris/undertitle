@@ -10,9 +10,9 @@ nonisolated enum ProtocolV1 {
     static let port: UInt16 = 38917
     /// The extension pings every 20 s, so 45 s of silence means it is gone.
     static let silenceLimit: Duration = .seconds(45)
-    /// A window side in points that could be real. The socket is open to any installed
-    /// extension, so a size outside this is treated as not sent: the video still counts
-    /// as floating, and nothing downstream ever sees an absurd number.
+    /// A window side in points that could be real. A program on this Mac can still claim
+    /// to be the extension, so a size outside this is treated as not sent: the video still
+    /// counts as floating, and nothing downstream ever sees an absurd number.
     static let plausibleSide = 1.0...20_000.0
 }
 
@@ -78,11 +78,23 @@ nonisolated enum OutgoingFrame: Equatable, Sendable {
     }
 }
 
-/// Who may open the socket. Web pages can't forge `Origin`, so this keeps every site out
-/// and lets extensions in.
+/// Who may open the socket. A browser sets `Origin` itself, so this keeps out every web
+/// page and every extension but ours: any other one could put its own text on the strip.
 nonisolated enum OriginPolicy {
-    static func allows(_ origin: String?) -> Bool {
-        guard let origin else { return false }
-        return origin.lowercased().hasPrefix("chrome-extension://")
+    /// The extension as the Chrome Web Store publishes it. Every Chromium browser installs
+    /// it under this id.
+    static let storeExtension = "chrome-extension://hbjhlndglkflmnnjmkkcdjlfchlnpccb"
+
+    /// An unpacked build of the extension gets an id of its own, so a debug build of the
+    /// app lets any extension in. A release never does.
+    #if DEBUG
+    static let allowsUnpacked = true
+    #else
+    static let allowsUnpacked = false
+    #endif
+
+    static func allows(_ origin: String?, unpacked: Bool = allowsUnpacked) -> Bool {
+        guard let origin = origin?.lowercased() else { return false }
+        return origin == storeExtension || (unpacked && origin.hasPrefix("chrome-extension://"))
     }
 }

@@ -1,7 +1,7 @@
 ## Protocol v1 (the contract with the app)
 
 - Transport: WebSocket, text frames, one JSON object per frame. The Mac app listens on `ws://127.0.0.1:38917` (loopback only). The extension's service worker is the client.
-- Origin: the app only accepts connections whose `Origin` header starts with `chrome-extension://`.
+- Origin: the app only accepts connections whose `Origin` header is the extension's, as the Chrome Web Store publishes it: `chrome-extension://hbjhlndglkflmnnjmkkcdjlfchlnpccb`. A debug build of the app also accepts any other `chrome-extension://` origin, so an unpacked build of the extension can connect.
 - Extension → app:
   - `{"type":"hello","protocol":1,"extension":"0.1.0"}` first frame after the socket opens.
   - `{"type":"pip","active":true,"width":382,"height":215}` on `enterpictureinpicture`, and again whenever the PiP window resizes. `width`/`height` are the `PictureInPictureWindow` size in CSS px.

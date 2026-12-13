@@ -345,7 +345,7 @@ When a browser video is put into picture-in-picture, many streaming players keep
 
 THE COMPANION EXTENSION
 The app works with a free browser extension of ours, published on the Chrome Web Store: https://chromewebstore.google.com/detail/undertitle/hbjhlndglkflmnnjmkkcdjlfchlnpccb
-The extension reads the subtitle line the player is showing and sends it to the app over a WebSocket on 127.0.0.1:38917. This is why the app has the com.apple.security.network.server entitlement. The server binds to the loopback interface only and accepts connections only from browser extensions (Origin chrome-extension://). The app makes no outgoing network connections.
+The extension reads the subtitle line the player is showing and sends it to the app over a WebSocket on 127.0.0.1:38917. This is why the app has the com.apple.security.network.server entitlement. The server binds to the loopback interface only and accepts connections only from that extension (Origin chrome-extension://hbjhlndglkflmnnjmkkcdjlfchlnpccb). The app makes no outgoing network connections.
 
 HOW TO TRY IT
 1. Open Undertitle. In the welcome window, click "Add the extension". It opens the extension's Chrome Web Store page. Add it to Google Chrome.

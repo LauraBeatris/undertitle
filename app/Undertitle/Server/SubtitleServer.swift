@@ -3,7 +3,7 @@ import Network
 import os
 
 /// The local WebSocket the browser extension connects to. Loopback only, and only for
-/// callers whose `Origin` is an extension.
+/// callers whose `Origin` is our extension (see `OriginPolicy`).
 ///
 /// Everything runs on the main queue: a subtitle line every couple of seconds is no load.
 final class SubtitleServer {

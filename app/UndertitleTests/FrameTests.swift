@@ -71,17 +71,31 @@ import Testing
 }
 
 @Suite struct Origins {
-    @Test(arguments: ["chrome-extension://abcdefghijklmnopabcdefghijklmnop", "chrome-extension://test", "Chrome-Extension://test"])
-    func `extensions are let in`(origin: String) {
-        #expect(OriginPolicy.allows(origin))
+    nonisolated static let others = ["chrome-extension://abcdefghijklmnopabcdefghijklmnop", "chrome-extension://test", "Chrome-Extension://test"]
+    nonisolated static let pages = ["https://example.com", "http://localhost:3000", "http://127.0.0.1:38917", "null", "", "https://chrome-extension://x"]
+
+    @Test(arguments: [OriginPolicy.storeExtension, OriginPolicy.storeExtension.uppercased()], [true, false])
+    func `the store extension is let in`(origin: String, unpacked: Bool) {
+        #expect(OriginPolicy.allows(origin, unpacked: unpacked))
     }
 
-    @Test(arguments: ["https://example.com", "http://localhost:3000", "http://127.0.0.1:38917", "null", "", "https://chrome-extension://x"])
-    func `web pages are kept out`(origin: String) {
-        #expect(!OriginPolicy.allows(origin))
+    @Test(arguments: others + [OriginPolicy.storeExtension + "x", OriginPolicy.storeExtension + "/", OriginPolicy.storeExtension + ".example.com"])
+    func `a release keeps every other extension out`(origin: String) {
+        #expect(!OriginPolicy.allows(origin, unpacked: false))
     }
 
-    @Test func `no origin at all is kept out`() {
-        #expect(!OriginPolicy.allows(nil))
+    @Test(arguments: others)
+    func `a debug build lets an unpacked extension in`(origin: String) {
+        #expect(OriginPolicy.allows(origin, unpacked: true))
+    }
+
+    @Test(arguments: pages, [true, false])
+    func `web pages are kept out`(origin: String, unpacked: Bool) {
+        #expect(!OriginPolicy.allows(origin, unpacked: unpacked))
+    }
+
+    @Test(arguments: [true, false])
+    func `no origin at all is kept out`(unpacked: Bool) {
+        #expect(!OriginPolicy.allows(nil, unpacked: unpacked))
     }
 }

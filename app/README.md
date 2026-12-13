@@ -75,7 +75,7 @@ node tools/pip-harness/cdp.mjs 9333 pip
 More steps for `cdp.mjs`: `aspect=960x720` (the window resizes to 4:3), `exitpip`, `docpip`
 and `docclose` (a document picture-in-picture window), `sleep=1000`.
 
-**2. The fake extension.** It connects with `Origin: chrome-extension://test`, as the
+**2. The fake extension.** It connects with the store extension's `Origin`, as the
 extension's service worker would, and plays lines from the invented show "Night Train".
 
 ```bash
@@ -85,6 +85,7 @@ node tools/fake-extension.mjs --hold "A line"    # one line until Ctrl-C (\n for
 node tools/fake-extension.mjs --size 640x360     # the window size the "page" reports
 node tools/fake-extension.mjs --silent 60        # then say nothing: the app closes it at 45 s
 node tools/rejected-origin.mjs                   # web origins and no origin must be refused
+node tools/rejected-origin.mjs --release         # a release must refuse other extensions too
 ```
 
 The strip should sit 18 pt above the foot of the floating window, follow it when it moves or
@@ -146,8 +147,11 @@ Undertitle/
 ```
 
 **The socket.** `ws://127.0.0.1:38917`, bound to loopback. The `Origin` header is checked
-during the WebSocket handshake: anything that doesn't start with `chrome-extension://` is
-refused before a socket opens. The protocol itself is described in `../docs/protocol.md`.
+during the WebSocket handshake: anything but the extension's own origin, as the Chrome Web
+Store publishes it, is refused before a socket opens. That keeps out web pages, and other
+extensions, which could otherwise put their own text on the strip. An unpacked build of the
+extension has a different id, so a debug build of the app (what `tools/run.sh` makes) lets
+any extension in; a release doesn't. The protocol itself is described in `../docs/protocol.md`.
 
 **Finding the window.** When the extension says a video is floating, the app reads the window
 list once and picks the browser window that floats above normal windows (layer 3), is

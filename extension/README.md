@@ -118,6 +118,10 @@ to tell its effects apart from the browser's.
    extension may hold it), set it there.
 7. Reload any player tab that was already open.
 
+An unpacked build gets an id of its own, and a release of the Mac app only lets in
+the extension from the Chrome Web Store. Run a debug build of the app with it
+(`app/tools/run.sh`), which lets any extension in.
+
 After changing the code: `npm run build`, click the reload arrow on the
 extension's card, then reload the player tab.
 
