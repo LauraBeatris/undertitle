@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: Mac app
+    # One image per major Xcode version; the app needs Xcode 27 for the macOS 26 SDK.
+    runs-on: xcode-27
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen
+      - run: xcodegen
+      - name: Test
+        run: xcodebuild -project Undertitle.xcodeproj -scheme Undertitle -derivedDataPath build test
+      - name: Build the release the way tools/release.sh does, unsigned
+        run: SIGN_IDENTITY=- SKIP_NOTARIZE=1 tools/release.sh
+
+  extension:
+    name: Extension
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm run build

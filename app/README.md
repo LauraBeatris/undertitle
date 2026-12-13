@@ -28,7 +28,8 @@ open build/Build/Products/Debug/Undertitle.app
 `open`, not by running the binary from a terminal: through LaunchServices the app runs
 sandboxed with its own permissions, which is what users get.
 
-The app is signed to run locally (ad hoc, no team). Release signing is not set up here.
+The app is signed to run locally (ad hoc, no team). Releases are signed with Developer ID and
+notarized by `tools/release.sh`; see `../docs/releasing.md`.
 
 A screen-with-a-line glyph appears in the menu bar. The menu has the on/off switch, the text
 size, and what the app can see: whether the extension is connected and whether a video is
@@ -193,4 +194,4 @@ defaults delete app.undertitle.Undertitle setup.lineShown
 
 ## Not built yet
 
-The App Store purchase and metadata.
+In-app updates. Homebrew updates the app; a downloaded disk image does not update itself.
