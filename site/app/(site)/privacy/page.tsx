@@ -81,8 +81,7 @@ export default function Privacy() {
           <p>
             The site used to have a waitlist. It is closed, and no new addresses are collected. If you joined it, we
             still keep your email address and the language your browser asked for, stored with Resend, the
-            service that sends our email. We use them only to send you news of Undertitle, such as the note on the day
-            it ships.
+            service that sends our email. We use them only to send you news of Undertitle.
           </p>
           <p>
             To stop the emails, use the unsubscribe link in any of them. To have your address deleted, write to{" "}

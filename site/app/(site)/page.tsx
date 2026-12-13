@@ -18,7 +18,7 @@ const FAQ = [
   },
   {
     q: "Which streaming services does it work with?",
-    a: "Supported services will be listed here at launch. Each one gets its own small subtitle reader, so the list can grow without changing the app.",
+    a: "Supported services will be listed here when the Homebrew install is ready. Each one gets its own small subtitle reader, so the list can grow without changing the app.",
   },
   {
     q: "Why macOS 26?",
