@@ -40,9 +40,21 @@ Streaming sites in Chromium browsers (Chrome, Dia, Arc, Brave, Edge), on macOS 2
 
 &nbsp;
 
-### status
+### install
 
-The extension is in the Chrome Web Store. The Mac app is coming to Homebrew; until then, build it from this repository, as [`app/README.md`](app/README.md) describes.
+The Mac app, with [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask laurabeatris/tap/undertitle
+```
+
+Then add the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/undertitle/hbjhlndglkflmnnjmkkcdjlfchlnpccb). The app's setup window walks you through the rest.
+
+Free, with no account. `brew upgrade --cask` keeps it up to date. To build it yourself instead, see [`app/README.md`](app/README.md).
+
+&nbsp;
+
+### status
 
 It has been tested on the real player in Dia. Only the launch service has a subtitle reader so far.
 
