@@ -9,7 +9,7 @@
   - `{"type":"line","text":"…","t":1234.56}` each time the player's subtitle line changes while PiP is active. `text` is `""` when the line clears; `"\n"` separates rows. `t` is `video.currentTime` in seconds.
   - `{"type":"ping"}` every 20 s while connected.
 - App → extension:
-  - `{"type":"welcome","protocol":1,"app":"0.1.0"}` in reply to `hello`.
+  - `{"type":"welcome","protocol":1,"app":"1.0"}` in reply to `hello`. `app` is the app's version (`MARKETING_VERSION`).
   - `{"type":"pong"}` in reply to `ping`.
 - Rules:
   - `line` frames are only sent between `pip` active true and false. Nothing else about the page is ever sent: no URLs, hosts, titles or ids.
