@@ -4,7 +4,9 @@ import Foundation
 /// The contract with the browser extension: protocol v1, one JSON object per WebSocket text frame.
 nonisolated enum ProtocolV1 {
     static let version = 1
-    static let appVersion = "0.1.0"
+    /// MARKETING_VERSION, as the bundle carries it. The tests have no host app, so there it
+    /// is the test runner's.
+    static let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
     static let port: UInt16 = 38917
     /// The extension pings every 20 s, so 45 s of silence means it is gone.
     static let silenceLimit: Duration = .seconds(45)

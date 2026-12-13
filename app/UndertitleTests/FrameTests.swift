@@ -64,7 +64,8 @@ import Testing
     }
 
     @Test func replies() {
-        #expect(OutgoingFrame.welcome.json == #"{"type":"welcome","protocol":1,"app":"0.1.0"}"#)
+        #expect(OutgoingFrame.welcome.json == #"{"type":"welcome","protocol":1,"app":"\#(ProtocolV1.appVersion)"}"#)
+        #expect(!ProtocolV1.appVersion.isEmpty)
         #expect(OutgoingFrame.pong.json == #"{"type":"pong"}"#)
     }
 }
