@@ -70,7 +70,13 @@ echo "Making $DMG"
 mkdir "$OUT/dmg"
 ditto "$APP" "$OUT/dmg/Undertitle.app"
 ln -s /Applications "$OUT/dmg/Applications"
-hdiutil create -quiet -volname Undertitle -srcfolder "$OUT/dmg" -format UDZO -ov "$DMG"
+# hdiutil sometimes fails with "Resource busy" on CI runners; it passes on a retry.
+for attempt in 1 2 3 4 5; do
+  hdiutil create -volname Undertitle -srcfolder "$OUT/dmg" -format UDZO -ov "$DMG" > /dev/null && break
+  [ "$attempt" = 5 ] && { echo "hdiutil failed $attempt times" >&2; exit 1; }
+  echo "hdiutil failed, trying again" >&2
+  sleep 5
+done
 rm -rf "$OUT/dmg"
 
 if [ "$SIGN_IDENTITY" != "-" ]; then
