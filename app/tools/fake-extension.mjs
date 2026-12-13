@@ -10,7 +10,8 @@
 //   node tools/fake-extension.mjs --silent 60         float, show a line, then send nothing
 //                                                     for 60 s (the app should hide at 45 s)
 //   node tools/fake-extension.mjs --origin https://example.com
-//                                                     any origin; a web page's must be refused
+//                                                     any origin; a web page's must be refused,
+//                                                     and so must another extension's by a release
 //
 // Open a real picture-in-picture window first (see README), or the app has nothing to sit on.
 
@@ -22,7 +23,8 @@ const option = (name, fallback) => {
 };
 
 const url = option('url', 'ws://127.0.0.1:38917');
-const origin = option('origin', 'chrome-extension://test');
+// The extension's id in the Chrome Web Store: the one origin every build of the app lets in.
+const origin = option('origin', 'chrome-extension://hbjhlndglkflmnnjmkkcdjlfchlnpccb');
 const [width, height] = option('size', '382x215').split('x').map(Number);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const log = (...parts) => console.log(new Date().toISOString().slice(11, 23), ...parts);
