@@ -3,11 +3,10 @@
 A release is a Developer ID–signed, notarized `Undertitle-<version>.dmg` on the repository's GitHub releases, and the Homebrew cask in `LauraBeatris/homebrew-tap` pointing at it. Once that exists, people install with:
 
 ```bash
-brew tap laurabeatris/tap
-brew install --cask undertitle
+brew install --cask laurabeatris/tap/undertitle
 ```
 
-and get updates with `brew upgrade --cask`. Since Homebrew 6, a third-party tap has to be trusted before Homebrew loads it; `brew tap` does that.
+and get updates with `brew upgrade --cask`. The site shows the same line (`SITE.brew` in `site/lib/site.ts`). Naming the cask in full also trusts it, which Homebrew 6 requires of third-party taps.
 
 ### Cutting a release
 
