@@ -107,7 +107,9 @@ section { scroll-margin-top: 96px; }
 
 /* ---------- hero ---------- */
 .hero { padding-top: calc(78px + env(safe-area-inset-top, 0px)); text-align: center; }
-.hero .voice { font-size: clamp(19px, 2.2vw, 24px); color: var(--ink-2); margin-bottom: clamp(20px, 3vw, 32px); }
+.hero .voice { font-size: clamp(19px, 2.2vw, 24px); color: var(--ink-2); margin-bottom: 14px; }
+/* the install line sits right under the tagline, so it is on screen before anyone scrolls */
+.hero .brew { margin: 0 auto clamp(24px, 3.4vw, 40px); }
 .wordmark {
   /* the name sits under the picture, the way a subtitle does */
   font: 500 clamp(64px, 16vw, 224px)/.9 var(--f-display); letter-spacing: -.05em; margin: clamp(14px, 2vw, 26px) 0 0;
@@ -118,7 +120,8 @@ section { scroll-margin-top: 96px; }
 @keyframes rise { from { opacity: 0; transform: translateY(var(--rise, 16px)); } }
 @keyframes fade-in { from { opacity: 0; } }
 .hero .voice { animation: rise .7s var(--ease) both; }
-.hero .stage-wrap { --rise: 28px; animation: rise .9s var(--ease) 80ms both; }
+.hero .brew { --rise: 10px; animation: rise .7s var(--ease) 60ms both; }
+.hero .stage-wrap { --rise: 28px; animation: rise .9s var(--ease) 120ms both; }
 .hero .wordmark { --rise: 10px; animation: rise .7s var(--ease) 380ms both; }
 .hero .under { animation: fade-in .6s var(--ease) 460ms both; }
 .hero .facts { animation: fade-in .6s var(--ease) 560ms both; }
@@ -393,7 +396,7 @@ html[data-playing="false"] .film *, .viz:not(.on) * { animation-play-state: paus
 .get li span:last-child { color: var(--muted); text-align: right; }
 
 /* the install command: one line, copied in one click. Outer radius = button radius + padding. */
-.brew { display: flex; align-items: center; gap: 4px; max-width: 100%; padding: 6px 6px 6px 16px; border-radius: 14px;
+.brew { display: flex; align-items: center; gap: 4px; width: fit-content; max-width: 100%; text-align: left; padding: 6px 6px 6px 16px; border-radius: 14px;
   background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
 /* on a phone the line runs past its box: it scrolls, and fades at the edge instead of cutting off mid-letter */
 .brew code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-right: 14px; font: 500 14px/1.4 var(--f-mono); color: var(--ink);
@@ -514,7 +517,7 @@ main { padding-bottom: 40px; overflow-x: clip; /* the hero's light spills past t
   .strip { transition: opacity .2s ease !important; }
   .brew button svg { transform: none !important; filter: none !important; }
   /* gentler, not zero: the hero still fades in, without moving */
-  .hero .voice, .hero .wordmark, .hero .stage-wrap, .hero .under { animation: fade-in .4s ease both !important; }
+  .hero .voice, .hero .brew, .hero .wordmark, .hero .stage-wrap, .hero .under { animation: fade-in .4s ease both !important; }
   .log-list { animation: none !important; }
   .hero .facts { animation: fade-in .4s ease both !important; }
 }
