@@ -2,10 +2,10 @@ import { Details } from "@/components/details";
 import { FaqItem } from "@/components/faq-item";
 import { HeroStage } from "@/components/hero-stage";
 import { HowItWorks } from "@/components/how-it-works";
-import { LockIcon, QuestionIcon, StepsIcon, TagIcon, TextSizeIcon } from "@/components/icons";
-import { SectionTile } from "@/components/site-chrome";
+import { DownloadIcon, LockIcon, QuestionIcon, StepsIcon, TextSizeIcon } from "@/components/icons";
+import { BrewCommand } from "@/components/brew-command";
+import { Closing, SectionTile } from "@/components/site-chrome";
 import { TravelLog } from "@/components/travel-log";
-import { WaitlistForm } from "@/components/waitlist-form";
 import { SITE } from "@/lib/site";
 
 const FAQ = [
@@ -19,7 +19,7 @@ const FAQ = [
   },
   {
     q: "Which streaming services does it work with?",
-    a: "Supported services will be listed here at launch. Each one gets its own small subtitle reader, so the list can grow without changing the app.",
+    a: "One so far. Each service gets its own small subtitle reader, so the list can grow without changing the app.",
   },
   {
     q: "Why macOS 26?",
@@ -27,14 +27,18 @@ const FAQ = [
   },
   {
     q: "Is Undertitle open source?",
-    a: "Yes. The Mac app, the browser extension and this site are public on GitHub under the MIT license, so you can read exactly what the extension sends, or build the app yourself. The Mac App Store version is the same code, signed and kept up to date for you.",
+    a: "Yes. The Mac app, the browser extension and this site are public on GitHub under the MIT license, so you can read exactly what the extension sends, or build the app yourself.",
+  },
+  {
+    q: "How do I install Undertitle?",
+    a: `With Homebrew: ${SITE.brew}. Or build it from the source on GitHub; the repository has the steps. The Mac app works with the browser extension, which is in the Chrome Web Store.`,
   },
 ];
 
-/* Kept in one place so the hero and the price card never disagree. */
-const FACTS = ["Mac App Store", "macOS 26+", `$${SITE.price} once`, "No account"];
+/* The plain facts under the picture. The "Get it" card further down says the same things at more length. */
+const FACTS = ["Free", "Open source", "macOS 26+"];
 
-/** What search engines and answer engines read: the app, its price, and the questions above. */
+/** What search engines and answer engines read: the app and the questions above. */
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
   "@graph": [
@@ -55,12 +59,6 @@ const STRUCTURED_DATA = {
       image: `${SITE.url}/opengraph-image`,
       applicationCategory: "MultimediaApplication",
       operatingSystem: SITE.requires,
-      offers: {
-        "@type": "Offer",
-        price: SITE.price,
-        priceCurrency: SITE.currency,
-        availability: "https://schema.org/PreOrder",
-      },
       license: "https://opensource.org/license/mit",
       sameAs: [SITE.repo],
     },
@@ -98,6 +96,7 @@ export default function Home() {
             <li key={fact}>{fact}</li>
           ))}
         </ul>
+        <BrewCommand />
       </header>
 
       <section className="block wrap" id="how" aria-labelledby="how-h">
@@ -144,31 +143,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block wrap" id="price" aria-labelledby="price-h">
-        <div className="price">
-          <div style={{ display: "grid", gap: 18, justifyItems: "start" }}>
+      <section className="block wrap" id="get" aria-labelledby="get-h">
+        <div className="get">
+          <div className="get-copy">
             <SectionTile>
-              <TagIcon />
+              <DownloadIcon />
             </SectionTile>
-            <span className="eyebrow">Price</span>
-            <h2 id="price-h">
-              Pay once.
+            <span className="eyebrow">Get it</span>
+            <h2 id="get-h">
+              Free,
               <br />
-              Keep it for good.
+              and open.
             </h2>
-            <div className="big">
-              ${SITE.price}
-              <small>one time</small>
-            </div>
+            <p className="voice">
+              Install it with Homebrew, or build it from <a href={SITE.repo}>the source</a>.
+            </p>
+            <BrewCommand />
           </div>
           <ul className="glass">
             <li>
-              <span>Where</span>
-              <span>Mac App Store</span>
+              <span>Price</span>
+              <span>Free</span>
             </li>
             <li>
-              <span>Subscription or in-app purchases</span>
-              <span>None</span>
+              <span>License</span>
+              <span>MIT</span>
+            </li>
+            <li>
+              <span>Install</span>
+              <span>Homebrew or source</span>
             </li>
             <li>
               <span>Requires</span>
@@ -196,10 +199,7 @@ export default function Home() {
         </p>
       </section>
 
-      <section className="end wrap" id="end" aria-labelledby="end-h">
-        <h2 id="end-h">Keep the words with the picture.</h2>
-        <WaitlistForm />
-      </section>
+      <Closing />
     </main>
   );
 }

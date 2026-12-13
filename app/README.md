@@ -193,4 +193,4 @@ defaults delete app.undertitle.Undertitle setup.lineShown
 
 ## Not built yet
 
-The App Store purchase and metadata.
+Release signing, and the Homebrew install.
