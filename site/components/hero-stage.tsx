@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import { Film, PageSubtitle, Strip } from "@/components/film";
 import { ArrowLeftIcon, BackToTabIcon, CloseIcon, MoveIcon, PauseIcon, PlayIcon } from "@/components/icons";
 import { setPlaying, usePlaying } from "@/lib/subtitles";
@@ -17,7 +17,7 @@ const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
  * Switching to the Mail tab pops the video into picture-in-picture, where the
  * Undertitle strip takes over. One video element travels between the two spots.
  */
-export function HeroStage({ title }: { title?: ReactNode }) {
+export function HeroStage() {
   const [mode, setMode] = useState<Mode>("tab");
   const [tab, setTab] = useState<Tab>("player");
   const [ut, setUt] = useState(true);
@@ -199,7 +199,7 @@ export function HeroStage({ title }: { title?: ReactNode }) {
   const hintGone = mode === "pip" && dragged;
 
   return (
-    <>
+    <div className="hero-demo">
       <div className="stage-wrap">
         <div
           className="stage"
@@ -283,10 +283,8 @@ export function HeroStage({ title }: { title?: ReactNode }) {
         </div>
       </div>
 
-      {title}
-
-      <div className="under">
-        <div className="seg glass" role="group" aria-label="Compare">
+      <div className="comparison">
+        <div className="seg glass" role="group" aria-label="Compare picture-in-picture subtitles">
           <button
             aria-pressed={ut}
             onClick={() => {
@@ -309,11 +307,7 @@ export function HeroStage({ title }: { title?: ReactNode }) {
         <p className="status" aria-live="polite">
           {status}
         </p>
-        <p className="lead">
-          When a show pops out into picture-in-picture, many streaming sites leave its subtitles behind on the page.
-          Undertitle lays a Liquid Glass strip over the floating window with the same line the player is showing.
-        </p>
       </div>
-    </>
+    </div>
   );
 }

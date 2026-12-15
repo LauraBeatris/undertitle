@@ -84,13 +84,14 @@ export default function Home() {
       />
       <header className="hero wrap">
         <p className="voice">Subtitles that stay with the picture.</p>
-        <HeroStage
-          title={
-            <h1 className="wordmark" aria-label="Undertitle">
-              undertitle
-            </h1>
-          }
-        />
+        <HeroStage />
+        <h1 className="wordmark" aria-label="Undertitle">
+          undertitle
+        </h1>
+        <p className="lead">
+          When a show pops out into picture-in-picture, many streaming sites leave its subtitles behind on the page.
+          Undertitle lays a Liquid Glass strip over the floating window with the same line the player is showing.
+        </p>
         <ul className="facts" aria-label="At a glance">
           {FACTS.map((fact) => (
             <li key={fact}>{fact}</li>
